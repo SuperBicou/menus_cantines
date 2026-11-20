@@ -1,3050 +1,3302 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>Comparateur des menus</title>
-
-    <link
-        rel="stylesheet"
-        href="style.css"
-    >
+<meta charset="UTF-8">
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
+<title>Comparateur des menus</title>
+<link
+rel="stylesheet"
+href="style.css"
+>
 </head>
-
-
 <body>
-
 <div class="container">
 
-    <!-- =============================
-         EN-TÊTE
-    ============================== -->
+<!-- =============================
+EN-TÊTE
+============================== -->
 
-    <header class="page-header">
+<header class="page-header">
 
-        <h1>Menus du jour</h1>
+<h1>Menus du jour</h1>
 
-        <div class="navigation-date">
+<div class="navigation-date">
 
-            <button
-                id="date-precedente"
-                class="bouton-date"
-                type="button"
-                aria-label="Jour précédent"
-                title="Jour précédent"
-            >
-                ‹
-            </button>
+<button
+id="date-precedente"
+class="bouton-date"
+type="button"
+aria-label="Jour précédent"
+title="Jour précédent"
+>
+‹
+</button>
 
+<div
+id="date-selection"
+class="date-selection"
+title="Choisir une date"
+>
+<div
+id="date-affichee"
+class="date"
+></div>
+</div>
 
-            <div
-                id="date-selection"
-                class="date-selection"
-                title="Choisir une date"
-            >
-                <div
-                    id="date-affichee"
-                    class="date"
-                ></div>
-            </div>
-
-
-            <button
-                id="date-suivante"
-                class="bouton-date"
-                type="button"
-                aria-label="Jour suivant"
-                title="Jour suivant"
-            >
-                ›
-            </button>
-
-        </div>
-
-    </header>
-
-
-    <!-- =============================
-         TABLEAU
-    ============================== -->
-
-    <div class="table-scroll">
-
-        <div
-            id="table-inner"
-            class="table-inner"
-        >
-
-            <div
-                id="restaurants"
-                class="restaurants"
-            ></div>
-
-
-            <div id="chargement">
-                Chargement des menus...
-            </div>
-
-
-            <main id="menus"></main>
-
-        </div>
-
-    </div>
+<button
+id="date-suivante"
+class="bouton-date"
+type="button"
+aria-label="Jour suivant"
+title="Jour suivant"
+>
+›
+</button>
 
 </div>
 
+</header>
 
 
 <!-- =============================
-     CALENDRIER PERSONNALISÉ
+FOOD TRUCK
 ============================== -->
 
-<div
-    id="calendrier"
-    class="calendrier"
-    aria-hidden="true"
+<div class="outils-pratiques">
+
+<a
+class="lien-food-truck"
+href="240119_food_truck_plan_tournee_print.pdf"
+target="_blank"
+rel="noopener noreferrer"
+title="Ouvrir le plan et les horaires de la tournée Food Truck"
 >
-
-    <div class="calendrier-entete">
-
-        <button
-            id="mois-precedent"
-            class="bouton-mois"
-            type="button"
-        >
-            ‹
-        </button>
-
-
-        <div
-            id="titre-mois"
-            class="titre-mois"
-        ></div>
-
-
-        <button
-            id="mois-suivant"
-            class="bouton-mois"
-            type="button"
-        >
-            ›
-        </button>
-
-    </div>
-
-
-    <div class="jours-semaine">
-
-        <div>lun.</div>
-        <div>mar.</div>
-        <div>mer.</div>
-        <div>jeu.</div>
-        <div>ven.</div>
-        <div class="weekend">sam.</div>
-        <div class="weekend">dim.</div>
-
-    </div>
-
-
-    <div
-        id="jours-calendrier"
-        class="jours-calendrier"
-    ></div>
+🚚 Food Truck — plan &amp; horaires
+</a>
 
 </div>
 
+
+<!-- =============================
+TABLEAU
+============================== -->
+
+<div class="table-scroll">
+
+<div
+id="table-inner"
+class="table-inner"
+>
+
+<div
+id="restaurants"
+class="restaurants"
+></div>
+
+<div id="chargement">
+Chargement des menus...
+</div>
+
+<main id="menus"></main>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =============================
+BULLE D'INFORMATION DES INDICATEURS
+============================== -->
+
+<div
+id="info-indicateur"
+class="info-indicateur"
+role="tooltip"
+aria-hidden="true"
+></div>
+
+
+<!-- =============================
+CALENDRIER PERSONNALISÉ
+============================== -->
+
+<div
+id="calendrier"
+class="calendrier"
+aria-hidden="true"
+>
+
+<div class="calendrier-entete">
+
+<button
+id="mois-precedent"
+class="bouton-mois"
+type="button"
+>
+‹
+</button>
+
+<div
+id="titre-mois"
+class="titre-mois"
+></div>
+
+<button
+id="mois-suivant"
+class="bouton-mois"
+type="button"
+>
+›
+</button>
+
+</div>
+
+
+<div class="jours-semaine">
+
+<div>lun.</div>
+<div>mar.</div>
+<div>mer.</div>
+<div>jeu.</div>
+<div>ven.</div>
+<div class="weekend">sam.</div>
+<div class="weekend">dim.</div>
+
+</div>
+
+
+<div
+id="jours-calendrier"
+class="jours-calendrier"
+></div>
+
+</div>
 
 
 <script>
 
-    /*
-    =====================================================
-    CONFIGURATION
-    =====================================================
-    */
+/*
+=====================================================
+CONFIGURATION
+=====================================================
+*/
 
-    const API_URL =
-        "https://menu-cantine.clement-caron-butgeii.workers.dev";
+const API_URL =
+"https://menu-cantine.clement-caron-butgeii.workers.dev";
 
 
-    const restaurantsInfo = {
+const restaurantsInfo = {
 
-        "4704": {
-            nom: "4704 (en face)"
-        },
+"4704": {
+nom: "4704 (en face)",
+url: "https://menu.com-cseeiaf-af.fr/Roissy4704"
+},
 
-        "4503": {
-            nom: "4503 (DM)"
-        }
+"4503": {
+nom: "4503 (DM)",
+url: "https://menu.com-cseeiaf-af.fr/Roissy4503"
+}
 
-    };
+};
 
 
-    const categories = [
+const categories = [
 
-        {
-            titre: "Entrées",
-            cle: "entrees"
-        },
+{
+titre: "Entrées",
+cle: "entrees"
+},
 
-        {
-            titre: "Plats principaux",
-            cle: "plats"
-        },
+{
+titre: "Plats principaux",
+cle: "plats"
+},
 
-        {
-            titre: "Desserts",
-            cle: "desserts"
-        }
+{
+titre: "Desserts",
+cle: "desserts"
+}
 
-    ];
+];
 
 
+/*
+=====================================================
+DATE DU JOUR
+=====================================================
+*/
 
-    /*
-    =====================================================
-    DATE DU JOUR
-    =====================================================
-    */
+function dateAujourdHuiISO() {
 
-    function dateAujourdHuiISO() {
+const maintenant =
+new Date();
 
-        const maintenant =
-            new Date();
 
+const annee =
+maintenant.getFullYear();
 
-        const annee =
-            maintenant.getFullYear();
 
+const mois =
+String(
+maintenant.getMonth() + 1
+).padStart(
+2,
+"0"
+);
 
-        const mois =
-            String(
-                maintenant.getMonth() + 1
-            ).padStart(
-                2,
-                "0"
-            );
 
+const jour =
+String(
+maintenant.getDate()
+).padStart(
+2,
+"0"
+);
 
-        const jour =
-            String(
-                maintenant.getDate()
-            ).padStart(
-                2,
-                "0"
-            );
 
+return `${annee}-${mois}-${jour}`;
 
-        return `${annee}-${mois}-${jour}`;
+}
 
-    }
 
+const AUJOURD_HUI =
+dateAujourdHuiISO();
 
-    const AUJOURD_HUI =
-        dateAujourdHuiISO();
 
+let dateSelectionnee =
+AUJOURD_HUI;
 
-    let dateSelectionnee =
-        AUJOURD_HUI;
 
+let moisCalendrier;
 
-    let moisCalendrier;
 
+let modeVersionsMultiples =
+false;
 
-    let modeVersionsMultiples =
-        false;
 
+/*
+=====================================================
+OUTILS DE DATE
+=====================================================
+*/
 
+function creerDateISO(
+annee,
+mois,
+jour
+) {
 
-    /*
-    =====================================================
-    OUTILS DE DATE
-    =====================================================
-    */
+return (
+annee
++
+"-"
++
+String(
+mois + 1
+).padStart(2, "0")
++
+"-"
++
+String(
+jour
+).padStart(2, "0")
+);
 
-    function creerDateISO(
-        annee,
-        mois,
-        jour
-    ) {
+}
 
-        return (
-            annee
-            +
-            "-"
-            +
-            String(
-                mois + 1
-            ).padStart(2, "0")
-            +
-            "-"
-            +
-            String(
-                jour
-            ).padStart(2, "0")
-        );
 
-    }
+function dateISOversDate(
+valeur
+) {
 
+const [
+annee,
+mois,
+jour
+] =
+valeur
+.split("-")
+.map(Number);
 
 
-    function dateISOversDate(
-        valeur
-    ) {
+return new Date(
+annee,
+mois - 1,
+jour
+);
 
-        const [
-            annee,
-            mois,
-            jour
-        ] =
-            valeur
-                .split("-")
-                .map(Number);
+}
 
 
-        return new Date(
-            annee,
-            mois - 1,
-            jour
-        );
+function afficherDateSelectionnee(
+dateISO
+) {
 
-    }
+const date =
+dateISOversDate(
+dateISO
+);
 
 
+document.querySelector(
+"#date-affichee"
+).textContent =
+new Intl.DateTimeFormat(
+"fr-FR",
+{
+weekday: "long",
+day: "2-digit",
+month: "long",
+year: "numeric"
+}
+)
+.format(date);
 
-    function afficherDateSelectionnee(
-        dateISO
-    ) {
+}
 
-        const date =
-            dateISOversDate(
-                dateISO
-            );
 
+function mettreAJourBoutonsDate() {
 
-        document.querySelector(
-            "#date-affichee"
-        ).textContent =
-            new Intl.DateTimeFormat(
-                "fr-FR",
-                {
-                    weekday: "long",
-                    day: "2-digit",
-                    month: "long",
-                    year: "numeric"
-                }
-            )
-            .format(date);
+const boutonSuivant =
+document.querySelector(
+"#date-suivante"
+);
 
-    }
 
+boutonSuivant.disabled =
+dateSelectionnee >= AUJOURD_HUI;
 
+}
 
-    function mettreAJourBoutonsDate() {
 
-        const boutonSuivant =
-            document.querySelector(
-                "#date-suivante"
-            );
+function changerDateSelectionnee(
+nombreJours
+) {
 
+const date =
+dateISOversDate(
+dateSelectionnee
+);
 
-        boutonSuivant.disabled =
-            dateSelectionnee >= AUJOURD_HUI;
 
-    }
+date.setDate(
+date.getDate() + nombreJours
+);
 
 
+const nouvelleDate =
+creerDateISO(
+date.getFullYear(),
+date.getMonth(),
+date.getDate()
+);
 
-    function changerDateSelectionnee(
-        nombreJours
-    ) {
 
-        const date =
-            dateISOversDate(
-                dateSelectionnee
-            );
+if (
+nouvelleDate > AUJOURD_HUI
+) {
 
+return;
 
-        date.setDate(
-            date.getDate() + nombreJours
-        );
+}
 
 
-        const nouvelleDate =
-            creerDateISO(
-                date.getFullYear(),
-                date.getMonth(),
-                date.getDate()
-            );
+dateSelectionnee =
+nouvelleDate;
 
 
-        if (
-            nouvelleDate > AUJOURD_HUI
-        ) {
+afficherDateSelectionnee(
+nouvelleDate
+);
 
-            return;
 
-        }
+mettreAJourBoutonsDate();
 
 
-        dateSelectionnee =
-            nouvelleDate;
+fermerCalendrier();
 
 
-        afficherDateSelectionnee(
-            nouvelleDate
-        );
+chargerMenus(
+nouvelleDate
+);
 
+}
 
-        mettreAJourBoutonsDate();
 
+/*
+=====================================================
+CALENDRIER
+=====================================================
+*/
 
-        fermerCalendrier();
+function initialiserCalendrier() {
 
+afficherDateSelectionnee(
+AUJOURD_HUI
+);
 
-        chargerMenus(
-            nouvelleDate
-        );
 
-    }
+mettreAJourBoutonsDate();
 
 
+moisCalendrier =
+dateISOversDate(
+AUJOURD_HUI
+);
 
-    /*
-    =====================================================
-    CALENDRIER
-    =====================================================
-    */
 
-    function initialiserCalendrier() {
+moisCalendrier.setDate(1);
 
-        afficherDateSelectionnee(
-            AUJOURD_HUI
-        );
 
+const zoneDate =
+document.querySelector(
+"#date-selection"
+);
 
-        mettreAJourBoutonsDate();
 
+const boutonDatePrecedente =
+document.querySelector(
+"#date-precedente"
+);
 
-        moisCalendrier =
-            dateISOversDate(
-                AUJOURD_HUI
-            );
 
+const boutonDateSuivante =
+document.querySelector(
+"#date-suivante"
+);
 
-        moisCalendrier.setDate(1);
 
+const calendrier =
+document.querySelector(
+"#calendrier"
+);
 
-        const zoneDate =
-            document.querySelector(
-                "#date-selection"
-            );
 
+boutonDatePrecedente.addEventListener(
+"click",
+function (event) {
 
-        const boutonDatePrecedente =
-            document.querySelector(
-                "#date-precedente"
-            );
+event.stopPropagation();
 
 
-        const boutonDateSuivante =
-            document.querySelector(
-                "#date-suivante"
-            );
+changerDateSelectionnee(
+-1
+);
 
+}
+);
 
-        const calendrier =
-            document.querySelector(
-                "#calendrier"
-            );
 
+boutonDateSuivante.addEventListener(
+"click",
+function (event) {
 
-        boutonDatePrecedente.addEventListener(
-            "click",
-            function (event) {
+event.stopPropagation();
 
-                event.stopPropagation();
 
+if (this.disabled) {
 
-                changerDateSelectionnee(
-                    -1
-                );
+return;
 
-            }
-        );
+}
 
 
-        boutonDateSuivante.addEventListener(
-            "click",
-            function (event) {
+changerDateSelectionnee(
+1
+);
 
-                event.stopPropagation();
+}
+);
 
 
-                if (this.disabled) {
-                    return;
-                }
+zoneDate.addEventListener(
+"click",
+function (event) {
 
+event.stopPropagation();
 
-                changerDateSelectionnee(
-                    1
-                );
 
-            }
-        );
+if (
+calendrier.classList.contains(
+"ouvert"
+)
+) {
 
+fermerCalendrier();
 
-        zoneDate.addEventListener(
-            "click",
-            function (event) {
+}
 
-                event.stopPropagation();
+else {
 
+ouvrirCalendrier();
 
-                if (
-                    calendrier.classList.contains(
-                        "ouvert"
-                    )
-                ) {
+}
 
-                    fermerCalendrier();
+}
+);
 
-                }
 
-                else {
+document.querySelector(
+"#mois-precedent"
+)
+.addEventListener(
+"click",
+function (event) {
 
-                    ouvrirCalendrier();
+event.stopPropagation();
 
-                }
 
-            }
-        );
+moisCalendrier.setMonth(
+moisCalendrier.getMonth() - 1
+);
 
 
-        document.querySelector(
-            "#mois-precedent"
-        )
-        .addEventListener(
-            "click",
-            function (event) {
+dessinerCalendrier();
 
-                event.stopPropagation();
+}
+);
 
 
-                moisCalendrier.setMonth(
-                    moisCalendrier.getMonth() - 1
-                );
+document.querySelector(
+"#mois-suivant"
+)
+.addEventListener(
+"click",
+function (event) {
 
+event.stopPropagation();
 
-                dessinerCalendrier();
 
-            }
-        );
+if (this.disabled) {
 
+return;
 
-        document.querySelector(
-            "#mois-suivant"
-        )
-        .addEventListener(
-            "click",
-            function (event) {
+}
 
-                event.stopPropagation();
 
+moisCalendrier.setMonth(
+moisCalendrier.getMonth() + 1
+);
 
-                if (this.disabled) {
-                    return;
-                }
 
+dessinerCalendrier();
 
-                moisCalendrier.setMonth(
-                    moisCalendrier.getMonth() + 1
-                );
+}
+);
 
 
-                dessinerCalendrier();
+document.addEventListener(
+"click",
+function (event) {
 
-            }
-        );
+if (
+!calendrier.contains(
+event.target
+)
+&&
+!zoneDate.contains(
+event.target
+)
+) {
 
+fermerCalendrier();
 
-        document.addEventListener(
-            "click",
-            function (event) {
+}
 
-                if (
-                    !calendrier.contains(
-                        event.target
-                    )
-                    &&
-                    !zoneDate.contains(
-                        event.target
-                    )
-                ) {
+}
+);
 
-                    fermerCalendrier();
 
-                }
+document.addEventListener(
+"keydown",
+function (event) {
 
-            }
-        );
+if (
+event.key === "Escape"
+) {
 
+fermerCalendrier();
 
-        document.addEventListener(
-            "keydown",
-            function (event) {
+}
 
-                if (
-                    event.key === "Escape"
-                ) {
+}
+);
 
-                    fermerCalendrier();
 
-                }
+window.addEventListener(
+"resize",
+function () {
 
-            }
-        );
+if (
+calendrier.classList.contains(
+"ouvert"
+)
+) {
 
+positionnerCalendrier();
 
-        window.addEventListener(
-            "resize",
-            function () {
+}
 
-                if (
-                    calendrier.classList.contains(
-                        "ouvert"
-                    )
-                ) {
 
-                    positionnerCalendrier();
+ajusterLargeurColonnes();
 
-                }
+}
+);
 
+}
 
-                ajusterLargeurColonnes();
 
-            }
-        );
+function ouvrirCalendrier() {
 
-    }
+moisCalendrier =
+dateISOversDate(
+dateSelectionnee
+);
 
 
+moisCalendrier.setDate(1);
 
-    function ouvrirCalendrier() {
 
-        moisCalendrier =
-            dateISOversDate(
-                dateSelectionnee
-            );
+dessinerCalendrier();
 
 
-        moisCalendrier.setDate(1);
+const calendrier =
+document.querySelector(
+"#calendrier"
+);
 
 
-        dessinerCalendrier();
+calendrier.classList.add(
+"ouvert"
+);
 
 
-        const calendrier =
-            document.querySelector(
-                "#calendrier"
-            );
+calendrier.setAttribute(
+"aria-hidden",
+"false"
+);
 
 
-        calendrier.classList.add(
-            "ouvert"
-        );
+positionnerCalendrier();
 
+}
 
-        calendrier.setAttribute(
-            "aria-hidden",
-            "false"
-        );
 
+function fermerCalendrier() {
 
-        positionnerCalendrier();
+const calendrier =
+document.querySelector(
+"#calendrier"
+);
 
-    }
 
+calendrier.classList.remove(
+"ouvert"
+);
 
 
-    function fermerCalendrier() {
+calendrier.setAttribute(
+"aria-hidden",
+"true"
+);
 
-        const calendrier =
-            document.querySelector(
-                "#calendrier"
-            );
+}
 
 
-        calendrier.classList.remove(
-            "ouvert"
-        );
+function positionnerCalendrier() {
 
+const zoneDate =
+document.querySelector(
+"#date-selection"
+);
 
-        calendrier.setAttribute(
-            "aria-hidden",
-            "true"
-        );
 
-    }
+const calendrier =
+document.querySelector(
+"#calendrier"
+);
 
 
+const rect =
+zoneDate.getBoundingClientRect();
 
-    function positionnerCalendrier() {
 
-        const zoneDate =
-            document.querySelector(
-                "#date-selection"
-            );
+const largeur =
+calendrier.offsetWidth;
 
 
-        const calendrier =
-            document.querySelector(
-                "#calendrier"
-            );
+let gauche =
+rect.left
++
+rect.width / 2
+-
+largeur / 2;
 
 
-        const rect =
-            zoneDate.getBoundingClientRect();
+gauche =
+Math.max(
+10,
+Math.min(
+gauche,
+window.innerWidth
+-
+largeur
+-
+10
+)
+);
 
 
-        const largeur =
-            calendrier.offsetWidth;
+calendrier.style.left =
+`${gauche}px`;
 
 
-        let gauche =
-            rect.left
-            +
-            rect.width / 2
-            -
-            largeur / 2;
+calendrier.style.top =
+`${rect.bottom + 8}px`;
 
+}
 
-        gauche =
-            Math.max(
-                10,
-                Math.min(
-                    gauche,
-                    window.innerWidth
-                    -
-                    largeur
-                    -
-                    10
-                )
-            );
 
+function dessinerCalendrier() {
 
-        calendrier.style.left =
-            `${gauche}px`;
+const zone =
+document.querySelector(
+"#jours-calendrier"
+);
 
 
-        calendrier.style.top =
-            `${rect.bottom + 8}px`;
+const titre =
+document.querySelector(
+"#titre-mois"
+);
 
-    }
 
+const suivant =
+document.querySelector(
+"#mois-suivant"
+);
 
 
-    function dessinerCalendrier() {
+zone.innerHTML = "";
 
-        const zone =
-            document.querySelector(
-                "#jours-calendrier"
-            );
 
+const annee =
+moisCalendrier.getFullYear();
 
-        const titre =
-            document.querySelector(
-                "#titre-mois"
-            );
 
+const mois =
+moisCalendrier.getMonth();
 
-        const suivant =
-            document.querySelector(
-                "#mois-suivant"
-            );
 
+titre.textContent =
+new Intl.DateTimeFormat(
+"fr-FR",
+{
+month: "long",
+year: "numeric"
+}
+)
+.format(
+moisCalendrier
+);
 
-        zone.innerHTML = "";
 
+const premierJour =
+(
+new Date(
+annee,
+mois,
+1
+).getDay()
++
+6
+)
+%
+7;
 
-        const annee =
-            moisCalendrier.getFullYear();
 
+const nombreJours =
+new Date(
+annee,
+mois + 1,
+0
+).getDate();
 
-        const mois =
-            moisCalendrier.getMonth();
 
+for (
+let i = 0;
+i < premierJour;
+i++
+) {
 
-        titre.textContent =
-            new Intl.DateTimeFormat(
-                "fr-FR",
-                {
-                    month: "long",
-                    year: "numeric"
-                }
-            )
-            .format(
-                moisCalendrier
-            );
+const vide =
+document.createElement(
+"div"
+);
 
 
-        const premierJour =
-            (
-                new Date(
-                    annee,
-                    mois,
-                    1
-                ).getDay()
-                +
-                6
-            )
-            %
-            7;
+vide.className =
+"jour-vide";
 
 
-        const nombreJours =
-            new Date(
-                annee,
-                mois + 1,
-                0
-            ).getDate();
+zone.appendChild(
+vide
+);
 
+}
 
-        for (
-            let i = 0;
-            i < premierJour;
-            i++
-        ) {
 
-            const vide =
-                document.createElement(
-                    "div"
-                );
+for (
+let jour = 1;
+jour <= nombreJours;
+jour++
+) {
 
+const valeurDate =
+creerDateISO(
+annee,
+mois,
+jour
+);
 
-            vide.className =
-                "jour-vide";
 
+const bouton =
+document.createElement(
+"button"
+);
 
-            zone.appendChild(
-                vide
-            );
 
-        }
+bouton.type =
+"button";
 
 
-        for (
-            let jour = 1;
-            jour <= nombreJours;
-            jour++
-        ) {
+bouton.className =
+"jour-calendrier";
 
-            const valeurDate =
-                creerDateISO(
-                    annee,
-                    mois,
-                    jour
-                );
 
+bouton.textContent =
+jour;
 
-            const bouton =
-                document.createElement(
-                    "button"
-                );
 
+const dateJour =
+new Date(
+annee,
+mois,
+jour
+);
 
-            bouton.type =
-                "button";
 
+if (
+dateJour.getDay() === 0
+||
+dateJour.getDay() === 6
+) {
 
-            bouton.className =
-                "jour-calendrier";
+bouton.classList.add(
+"weekend"
+);
 
+}
 
-            bouton.textContent =
-                jour;
 
+if (
+valeurDate ===
+dateSelectionnee
+) {
 
-            const dateJour =
-                new Date(
-                    annee,
-                    mois,
-                    jour
-                );
+bouton.classList.add(
+"selectionne"
+);
 
+}
 
-            if (
-                dateJour.getDay() === 0
-                ||
-                dateJour.getDay() === 6
-            ) {
 
-                bouton.classList.add(
-                    "weekend"
-                );
+if (
+valeurDate ===
+AUJOURD_HUI
+) {
 
-            }
+bouton.classList.add(
+"aujourdhui"
+);
 
+}
 
-            if (
-                valeurDate ===
-                dateSelectionnee
-            ) {
 
-                bouton.classList.add(
-                    "selectionne"
-                );
+if (
+valeurDate >
+AUJOURD_HUI
+) {
 
-            }
+bouton.disabled =
+true;
 
 
-            if (
-                valeurDate ===
-                AUJOURD_HUI
-            ) {
+bouton.classList.add(
+"futur"
+);
 
-                bouton.classList.add(
-                    "aujourdhui"
-                );
+}
 
-            }
+else {
 
+bouton.addEventListener(
+"click",
+function (event) {
 
-            if (
-                valeurDate >
-                AUJOURD_HUI
-            ) {
+event.stopPropagation();
 
-                bouton.disabled =
-                    true;
 
+dateSelectionnee =
+valeurDate;
 
-                bouton.classList.add(
-                    "futur"
-                );
 
-            }
+afficherDateSelectionnee(
+valeurDate
+);
 
-            else {
 
-                bouton.addEventListener(
-                    "click",
-                    function (event) {
+mettreAJourBoutonsDate();
 
-                        event.stopPropagation();
 
+fermerCalendrier();
 
-                        dateSelectionnee =
-                            valeurDate;
 
+chargerMenus(
+valeurDate
+);
 
-                        afficherDateSelectionnee(
-                            valeurDate
-                        );
+}
+);
 
+}
 
-                        mettreAJourBoutonsDate();
 
+zone.appendChild(
+bouton
+);
 
-                        fermerCalendrier();
+}
 
 
-                        chargerMenus(
-                            valeurDate
-                        );
+const aujourdHui =
+dateISOversDate(
+AUJOURD_HUI
+);
 
-                    }
-                );
 
-            }
+suivant.disabled =
+(
+annee >
+aujourdHui.getFullYear()
+)
+||
+(
+annee ===
+aujourdHui.getFullYear()
+&&
+mois >=
+aujourdHui.getMonth()
+);
 
+}
 
-            zone.appendChild(
-                bouton
-            );
 
-        }
+/*
+=====================================================
+CHARGEMENT DES DONNÉES
+=====================================================
+*/
 
+async function chargerMenus(
+dateISO = AUJOURD_HUI
+) {
 
-        const aujourdHui =
-            dateISOversDate(
-                AUJOURD_HUI
-            );
+const chargement =
+document.querySelector(
+"#chargement"
+);
 
 
-        suivant.disabled =
-            (
-                annee >
-                aujourdHui.getFullYear()
-            )
-            ||
-            (
-                annee ===
-                aujourdHui.getFullYear()
-                &&
-                mois >=
-                aujourdHui.getMonth()
-            );
+const menus =
+document.querySelector(
+"#menus"
+);
 
-    }
 
+const restaurants =
+document.querySelector(
+"#restaurants"
+);
 
 
-    /*
-    =====================================================
-    CHARGEMENT DES DONNÉES
-    =====================================================
-    */
+const historiqueDemande =
+dateISO !== AUJOURD_HUI;
 
-    async function chargerMenus(
-        dateISO = AUJOURD_HUI
-    ) {
 
-        const chargement =
-            document.querySelector(
-                "#chargement"
-            );
+chargement.style.display =
+"block";
 
 
-        const menus =
-            document.querySelector(
-                "#menus"
-            );
+chargement.classList.remove(
+"erreur"
+);
 
 
-        const restaurants =
-            document.querySelector(
-                "#restaurants"
-            );
+chargement.textContent =
+historiqueDemande
+? "Chargement de l'historique..."
+: "Chargement des menus...";
 
 
-        const historiqueDemande =
-            dateISO !== AUJOURD_HUI;
+menus.innerHTML = "";
+restaurants.innerHTML = "";
 
 
-        chargement.style.display =
-            "block";
+try {
 
+const url =
+new URL(
+API_URL
+);
 
-        chargement.classList.remove(
-            "erreur"
-        );
 
+if (
+historiqueDemande
+) {
 
-        chargement.textContent =
-            historiqueDemande
-                ? "Chargement de l'historique..."
-                : "Chargement des menus...";
+url.searchParams.set(
+"date",
+dateISO
+);
 
+}
 
-        menus.innerHTML = "";
-        restaurants.innerHTML = "";
 
+const response =
+await fetch(
+url.toString(),
+{
+cache:
+"no-store"
+}
+);
 
-        try {
 
-            const url =
-                new URL(
-                    API_URL
-                );
+if (!response.ok) {
 
+throw new Error(
+`Erreur HTTP ${response.status}`
+);
 
-            if (
-                historiqueDemande
-            ) {
+}
 
-                url.searchParams.set(
-                    "date",
-                    dateISO
-                );
 
-            }
+const donnees =
+await response.json();
 
 
-            const response =
-                await fetch(
-                    url.toString(),
-                    {
-                        cache:
-                            "no-store"
-                    }
-                );
+/*
+=================================================
+HISTORIQUE
+=================================================
+*/
 
+if (
+historiqueDemande
+) {
 
-            if (!response.ok) {
+if (
+donnees.historique !== true
+||
+donnees.dateDemandee !== dateISO
+||
+!donnees.versions
+) {
 
-                throw new Error(
-                    `Erreur HTTP ${response.status}`
-                );
+afficherComparaison(
 
-            }
+[
+creerMenuIndisponible(
+"4704",
+"Aucun menu enregistré"
+)
+],
 
+[
+creerMenuIndisponible(
+"4503",
+"Aucun menu enregistré"
+)
+]
 
-            const donnees =
-                await response.json();
+);
 
 
+chargement.style.display =
+"none";
 
-            /*
-            =================================================
-            HISTORIQUE
-            =================================================
-            */
 
-            if (
-                historiqueDemande
-            ) {
+return;
 
-                if (
-                    donnees.historique !== true
-                    ||
-                    donnees.dateDemandee !== dateISO
-                    ||
-                    !donnees.versions
-                ) {
+}
 
-                    afficherComparaison(
 
-                        [
-                            creerMenuIndisponible(
-                                "4704",
-                                "Aucun menu enregistré"
-                            )
-                        ],
+let versions4704 =
+Array.isArray(
+donnees.versions["4704"]
+)
+? donnees.versions["4704"]
+: [];
 
-                        [
-                            creerMenuIndisponible(
-                                "4503",
-                                "Aucun menu enregistré"
-                            )
-                        ]
 
-                    );
+let versions4503 =
+Array.isArray(
+donnees.versions["4503"]
+)
+? donnees.versions["4503"]
+: [];
 
 
-                    chargement.style.display =
-                        "none";
+if (
+versions4704.length === 0
+) {
 
+versions4704 = [
 
-                    return;
+creerMenuIndisponible(
+"4704",
+"Aucun menu enregistré"
+)
 
-                }
+];
 
+}
 
-                let versions4704 =
-                    Array.isArray(
-                        donnees.versions["4704"]
-                    )
-                        ? donnees.versions["4704"]
-                        : [];
 
+if (
+versions4503.length === 0
+) {
 
-                let versions4503 =
-                    Array.isArray(
-                        donnees.versions["4503"]
-                    )
-                        ? donnees.versions["4503"]
-                        : [];
+versions4503 = [
 
+creerMenuIndisponible(
+"4503",
+"Aucun menu enregistré"
+)
 
-                if (
-                    versions4704.length === 0
-                ) {
+];
 
-                    versions4704 = [
+}
 
-                        creerMenuIndisponible(
-                            "4704",
-                            "Aucun menu enregistré"
-                        )
 
-                    ];
+afficherComparaison(
+versions4704,
+versions4503
+);
 
-                }
+}
 
 
-                if (
-                    versions4503.length === 0
-                ) {
+/*
+=================================================
+MENU ACTUEL
+=================================================
+*/
 
-                    versions4503 = [
+else {
 
-                        creerMenuIndisponible(
-                            "4503",
-                            "Aucun menu enregistré"
-                        )
+const menu4704 =
+donnees["4704"]
+||
+creerMenuIndisponible(
+"4704",
+"Menu non disponible"
+);
 
-                    ];
 
-                }
+const menu4503 =
+donnees["4503"]
+||
+creerMenuIndisponible(
+"4503",
+"Menu non disponible"
+);
 
 
-                afficherComparaison(
-                    versions4704,
-                    versions4503
-                );
+afficherComparaison(
+[menu4704],
+[menu4503]
+);
 
-            }
+}
 
 
+chargement.style.display =
+"none";
 
-            /*
-            =================================================
-            MENU ACTUEL
-            =================================================
-            */
+}
 
-            else {
+catch (erreur) {
 
-                const menu4704 =
-                    donnees["4704"]
-                    ||
-                    creerMenuIndisponible(
-                        "4704",
-                        "Menu non disponible"
-                    );
+console.error(
+erreur
+);
 
 
-                const menu4503 =
-                    donnees["4503"]
-                    ||
-                    creerMenuIndisponible(
-                        "4503",
-                        "Menu non disponible"
-                    );
+chargement.textContent =
+historiqueDemande
+? "Impossible de charger l'historique."
+: "Impossible de charger les menus.";
 
 
-                afficherComparaison(
-                    [menu4704],
-                    [menu4503]
-                );
+chargement.classList.add(
+"erreur"
+);
 
-            }
+}
 
+}
 
-            chargement.style.display =
-                "none";
 
-        }
+/*
+=====================================================
+AFFICHAGE GLOBAL
+=====================================================
+*/
 
-        catch (erreur) {
+function afficherComparaison(
+versions4704,
+versions4503
+) {
 
-            console.error(
-                erreur
-            );
+modeVersionsMultiples =
+versions4704.length > 1
+||
+versions4503.length > 1;
 
 
-            chargement.textContent =
-                historiqueDemande
-                    ? "Impossible de charger l'historique."
-                    : "Impossible de charger les menus.";
+const colonnes = [];
 
 
-            chargement.classList.add(
-                "erreur"
-            );
+versions4704.forEach(
+(
+menu,
+index
+) => {
 
-        }
+colonnes.push({
 
-    }
+restaurant:
+"4704",
 
+menu:
+menu,
 
+nombreVersions:
+versions4704.length,
 
-    /*
-    =====================================================
-    AFFICHAGE GLOBAL
-    =====================================================
-    */
+numeroVersion:
+index + 1,
 
-    function afficherComparaison(
-        versions4704,
-        versions4503
-    ) {
+finGroupe:
+index ===
+versions4704.length - 1
 
-        modeVersionsMultiples =
-            versions4704.length > 1
-            ||
-            versions4503.length > 1;
+});
 
+}
+);
 
-        const colonnes = [];
 
+versions4503.forEach(
+(
+menu,
+index
+) => {
 
-        versions4704.forEach(
-            (
-                menu,
-                index
-            ) => {
+colonnes.push({
 
-                colonnes.push({
+restaurant:
+"4503",
 
-                    restaurant:
-                        "4704",
+menu:
+menu,
 
-                    menu:
-                        menu,
+nombreVersions:
+versions4503.length,
 
-                    nombreVersions:
-                        versions4704.length,
+numeroVersion:
+index + 1,
 
-                    numeroVersion:
-                        index + 1,
+finGroupe:
+false
 
-                    finGroupe:
-                        index ===
-                        versions4704.length - 1
+});
 
-                });
+}
+);
 
-            }
-        );
 
+const tableInner =
+document.querySelector(
+"#table-inner"
+);
 
-        versions4503.forEach(
-            (
-                menu,
-                index
-            ) => {
 
-                colonnes.push({
+tableInner.style.setProperty(
+"--nb-cols",
+colonnes.length
+);
 
-                    restaurant:
-                        "4503",
 
-                    menu:
-                        menu,
+tableInner.classList.toggle(
+"multiple",
+modeVersionsMultiples
+);
 
-                    nombreVersions:
-                        versions4503.length,
 
-                    numeroVersion:
-                        index + 1,
+afficherEntetes(
+versions4704,
+versions4503
+);
 
-                    finGroupe:
-                        false
 
-                });
+afficherMenus(
+colonnes
+);
 
-            }
-        );
 
+requestAnimationFrame(
+ajusterLargeurColonnes
+);
 
-        const tableInner =
-            document.querySelector(
-                "#table-inner"
-            );
+}
 
 
-        tableInner.style.setProperty(
-            "--nb-cols",
-            colonnes.length
-        );
+/*
+=====================================================
+EN-TÊTES
+=====================================================
+*/
 
+function afficherEntetes(
+versions4704,
+versions4503
+) {
 
-        tableInner.classList.toggle(
-            "multiple",
-            modeVersionsMultiples
-        );
+const zone =
+document.querySelector(
+"#restaurants"
+);
 
 
-        afficherEntetes(
-            versions4704,
-            versions4503
-        );
+zone.innerHTML = "";
 
 
-        afficherMenus(
-            colonnes
-        );
+/*
+=================================================
+UNE SEULE VERSION PAR CANTINE
 
+Affichage strictement comme avant.
+=================================================
+*/
 
-        requestAnimationFrame(
-            ajusterLargeurColonnes
-        );
+if (
+!modeVersionsMultiples
+) {
 
-    }
+zone.className =
+"restaurants mode-simple";
 
 
+zone.appendChild(
+creerEnteteSimple(
+"4704",
+versions4704[0]
+)
+);
 
-    /*
-    =====================================================
-    EN-TÊTES
-    =====================================================
-    */
 
-    function afficherEntetes(
-        versions4704,
-        versions4503
-    ) {
+zone.appendChild(
+creerEnteteSimple(
+"4503",
+versions4503[0]
+)
+);
 
-        const zone =
-            document.querySelector(
-                "#restaurants"
-            );
 
+return;
 
-        zone.innerHTML = "";
+}
 
 
-        /*
-        =================================================
-        UNE SEULE VERSION PAR CANTINE
+/*
+=================================================
+PLUSIEURS VERSIONS
+=================================================
+*/
 
-        Affichage strictement comme avant.
-        =================================================
-        */
+zone.className =
+"restaurants mode-multiple";
 
-        if (
-            !modeVersionsMultiples
-        ) {
 
-            zone.className =
-                "restaurants mode-simple";
+const groupes =
+document.createElement(
+"div"
+);
 
 
-            zone.appendChild(
-                creerEnteteSimple(
-                    "4704",
-                    versions4704[0]
-                )
-            );
+groupes.className =
+"groupes-restaurants";
 
 
-            zone.appendChild(
-                creerEnteteSimple(
-                    "4503",
-                    versions4503[0]
-                )
-            );
+const groupe4704 =
+creerGroupeRestaurant(
+"4704",
+versions4704.length
+);
 
 
-            return;
+const groupe4503 =
+creerGroupeRestaurant(
+"4503",
+versions4503.length
+);
 
-        }
 
+groupes.appendChild(
+groupe4704
+);
 
 
-        /*
-        =================================================
-        PLUSIEURS VERSIONS
-        =================================================
-        */
+groupes.appendChild(
+groupe4503
+);
 
-        zone.className =
-            "restaurants mode-multiple";
 
+zone.appendChild(
+groupes
+);
 
-        const groupes =
-            document.createElement(
-                "div"
-            );
 
+const versions =
+document.createElement(
+"div"
+);
 
-        groupes.className =
-            "groupes-restaurants";
 
+versions.className =
+"versions-entetes";
 
-        const groupe4704 =
-            creerGroupeRestaurant(
-                "4704",
-                versions4704.length
-            );
 
+versions4704.forEach(
+(
+menu,
+index
+) => {
 
-        const groupe4503 =
-            creerGroupeRestaurant(
-                "4503",
-                versions4503.length
-            );
+const entete =
+creerEnteteVersion(
+"4704",
+menu,
+index + 1,
+versions4704.length
+);
 
 
-        groupes.appendChild(
-            groupe4704
-        );
+if (
+index ===
+versions4704.length - 1
+) {
 
+entete.classList.add(
+"fin-groupe"
+);
 
-        groupes.appendChild(
-            groupe4503
-        );
+}
 
 
-        zone.appendChild(
-            groupes
-        );
+versions.appendChild(
+entete
+);
 
+}
+);
 
 
-        const versions =
-            document.createElement(
-                "div"
-            );
+versions4503.forEach(
+(
+menu,
+index
+) => {
 
+versions.appendChild(
 
-        versions.className =
-            "versions-entetes";
+creerEnteteVersion(
+"4503",
+menu,
+index + 1,
+versions4503.length
+)
 
+);
 
-        versions4704.forEach(
-            (
-                menu,
-                index
-            ) => {
+}
+);
 
-                const entete =
-                    creerEnteteVersion(
-                        "4704",
-                        menu,
-                        index + 1,
-                        versions4704.length
-                    );
 
+zone.appendChild(
+versions
+);
 
-                if (
-                    index ===
-                    versions4704.length - 1
-                ) {
+}
 
-                    entete.classList.add(
-                        "fin-groupe"
-                    );
 
-                }
+function creerLienRestaurant(
+restaurant,
+classeSupplementaire = ""
+) {
 
+const lien =
+document.createElement(
+"a"
+);
 
-                versions.appendChild(
-                    entete
-                );
 
-            }
-        );
+lien.className =
+`${classeSupplementaire} lien-restaurant`.trim();
 
 
-        versions4503.forEach(
-            (
-                menu,
-                index
-            ) => {
+lien.href =
+restaurantsInfo[
+restaurant
+].url;
 
-                versions.appendChild(
 
-                    creerEnteteVersion(
-                        "4503",
-                        menu,
-                        index + 1,
-                        versions4503.length
-                    )
+lien.target =
+"_blank";
 
-                );
 
-            }
-        );
+lien.rel =
+"noopener noreferrer";
 
 
-        zone.appendChild(
-            versions
-        );
+lien.textContent =
+restaurantsInfo[
+restaurant
+].nom;
 
-    }
 
+lien.title =
+`Ouvrir le menu officiel ${restaurantsInfo[restaurant].nom}`;
 
 
-    function creerGroupeRestaurant(
-        restaurant,
-        nombreColonnes
-    ) {
+return lien;
 
-        const element =
-            document.createElement(
-                "div"
-            );
+}
 
 
-        element.className =
-            `groupe-restaurant restaurant-${restaurant}`;
+function creerGroupeRestaurant(
+restaurant,
+nombreColonnes
+) {
 
+const element =
+document.createElement(
+"div"
+);
 
-        element.style.gridColumn =
-            `span ${nombreColonnes}`;
 
+element.className =
+`groupe-restaurant restaurant-${restaurant}`;
 
-        element.textContent =
-            restaurantsInfo[
-                restaurant
-            ].nom;
 
+element.style.gridColumn =
+`span ${nombreColonnes}`;
 
-        return element;
 
-    }
+element.appendChild(
+creerLienRestaurant(
+restaurant
+)
+);
 
 
+return element;
 
-    /*
-    =====================================================
-    EN-TÊTE SIMPLE
-    =====================================================
-    */
+}
 
-    function creerEnteteSimple(
-        restaurant,
-        menu
-    ) {
 
-        const element =
-            document.createElement(
-                "div"
-            );
+/*
+=====================================================
+EN-TÊTE SIMPLE
+=====================================================
+*/
 
+function creerEnteteSimple(
+restaurant,
+menu
+) {
 
-        element.className =
-            `restaurant restaurant-${restaurant}`;
+const element =
+document.createElement(
+"div"
+);
 
 
-        const nom =
-            document.createElement(
-                "div"
-            );
+element.className =
+`restaurant restaurant-${restaurant}`;
 
 
-        nom.className =
-            "numero-restaurant";
+const nom =
+creerLienRestaurant(
+restaurant,
+"numero-restaurant"
+);
 
 
-        nom.textContent =
-            restaurantsInfo[
-                restaurant
-            ].nom;
+element.appendChild(
+nom
+);
 
 
-        element.appendChild(
-            nom
-        );
+ajouterInformationsVersion(
+element,
+menu,
+false
+);
 
 
-        ajouterInformationsVersion(
-            element,
-            menu,
-            false
-        );
+return element;
 
+}
 
-        return element;
 
-    }
+/*
+=====================================================
+EN-TÊTE VERSION
+=====================================================
+*/
 
+function creerEnteteVersion(
+restaurant,
+menu,
+numeroVersion,
+nombreVersions
+) {
 
+const element =
+document.createElement(
+"div"
+);
 
-    /*
-    =====================================================
-    EN-TÊTE VERSION
-    =====================================================
-    */
 
-    function creerEnteteVersion(
-        restaurant,
-        menu,
-        numeroVersion,
-        nombreVersions
-    ) {
+element.className =
+`version-entete restaurant-${restaurant}`;
 
-        const element =
-            document.createElement(
-                "div"
-            );
 
+const heure =
+extraireHeureMiseAJour(
+menu
+);
 
-        element.className =
-            `version-entete restaurant-${restaurant}`;
 
+const titre =
+document.createElement(
+"div"
+);
 
-        const heure =
-            extraireHeureMiseAJour(
-                menu
-            );
 
+titre.className =
+"heure-version";
 
-        const titre =
-            document.createElement(
-                "div"
-            );
 
+if (heure) {
 
-        titre.className =
-            "heure-version";
+titre.textContent =
+`Mis à jour : ${heure}`;
 
+}
 
-        if (heure) {
+else {
 
-            titre.textContent =
-                `Mis à jour : ${heure}`;
+titre.textContent =
+nombreVersions > 1
+? `Version ${numeroVersion}`
+: "Menu";
 
-        }
+}
 
-        else {
 
-            titre.textContent =
-                nombreVersions > 1
-                    ? `Version ${numeroVersion}`
-                    : "Menu";
+element.appendChild(
+titre
+);
 
-        }
 
+ajouterInformationsVersion(
+element,
+menu,
+true
+);
 
-        element.appendChild(
-            titre
-        );
 
+return element;
 
-        ajouterInformationsVersion(
-            element,
-            menu,
-            true
-        );
+}
 
 
-        return element;
+/*
+=====================================================
+INFORMATIONS D'UNE VERSION
+=====================================================
+*/
 
-    }
+function ajouterInformationsVersion(
+element,
+menu,
+versionMultiple
+) {
 
+if (
+!versionMultiple
+&&
+menu.disponible !== false
+&&
+menu.miseAJour
+) {
 
+const miseAJour =
+document.createElement(
+"div"
+);
 
-    /*
-    =====================================================
-    INFORMATIONS D'UNE VERSION
-    =====================================================
-    */
 
-    function ajouterInformationsVersion(
-        element,
-        menu,
-        versionMultiple
-    ) {
+miseAJour.className =
+"mise-a-jour visible";
 
-        if (
-            !versionMultiple
-            &&
-            menu.disponible !== false
-            &&
-            menu.miseAJour
-        ) {
 
-            const miseAJour =
-                document.createElement(
-                    "div"
-                );
+miseAJour.textContent =
+`Mis à jour : ${extraireHeureMiseAJour(menu) || menu.miseAJour}`;
 
 
-            miseAJour.className =
-                "mise-a-jour visible";
+element.appendChild(
+miseAJour
+);
 
+}
 
-            miseAJour.textContent =
-                `Mis à jour : ${extraireHeureMiseAJour(menu) || menu.miseAJour}`;
 
+if (
+menu.disponible !== false
+) {
 
-            element.appendChild(
-                miseAJour
-            );
+const moyennePlats =
+calculerPrixMoyen(
+menu.plats || []
+);
 
-        }
 
+const moyenneDesserts =
+calculerPrixMoyen(
+menu.desserts || []
+);
 
 
-        if (
-            menu.disponible !== false
-        ) {
+if (
+moyennePlats !== null
+||
+moyenneDesserts !== null
+) {
 
-            const moyennePlats =
-                calculerPrixMoyen(
-                    menu.plats || []
-                );
+const moyennes =
+document.createElement(
+"div"
+);
 
 
-            const moyenneDesserts =
-                calculerPrixMoyen(
-                    menu.desserts || []
-                );
+moyennes.className =
+"moyennes-prix visible";
 
 
-            if (
-                moyennePlats !== null
-                ||
-                moyenneDesserts !== null
-            ) {
+if (
+moyennePlats !== null
+) {
 
-                const moyennes =
-                    document.createElement(
-                        "div"
-                    );
+const ligne =
+document.createElement(
+"div"
+);
 
 
-                moyennes.className =
-                    "moyennes-prix visible";
+ligne.className =
+"moyenne-prix";
 
 
-                if (
-                    moyennePlats !== null
-                ) {
+ligne.textContent =
+`Plat moyen : ${formaterPrix(moyennePlats)}`;
 
-                    const ligne =
-                        document.createElement(
-                            "div"
-                        );
 
+moyennes.appendChild(
+ligne
+);
 
-                    ligne.className =
-                        "moyenne-prix";
+}
 
 
-                    ligne.textContent =
-                        `Plat moyen : ${formaterPrix(moyennePlats)}`;
+if (
+moyenneDesserts !== null
+) {
 
+const ligne =
+document.createElement(
+"div"
+);
 
-                    moyennes.appendChild(
-                        ligne
-                    );
 
-                }
+ligne.className =
+"moyenne-prix";
 
 
-                if (
-                    moyenneDesserts !== null
-                ) {
+ligne.textContent =
+`Dessert moyen : ${formaterPrix(moyenneDesserts)}`;
 
-                    const ligne =
-                        document.createElement(
-                            "div"
-                        );
 
+moyennes.appendChild(
+ligne
+);
 
-                    ligne.className =
-                        "moyenne-prix";
+}
 
 
-                    ligne.textContent =
-                        `Dessert moyen : ${formaterPrix(moyenneDesserts)}`;
+element.appendChild(
+moyennes
+);
 
+}
 
-                    moyennes.appendChild(
-                        ligne
-                    );
+}
 
-                }
 
+/*
+Ancien menu sauvegardé à 13h.
+*/
 
-                element.appendChild(
-                    moyennes
-                );
+if (
+menu.sauvegardeForcee === true
+&&
+menu.dateSourceISO
+&&
+menu.dateSourceISO !==
+dateSelectionnee
+) {
 
-            }
+const source =
+document.createElement(
+"div"
+);
 
-        }
 
+source.className =
+"date-source";
 
 
-        /*
-        Ancien menu sauvegardé à 13h.
-        */
+source.textContent =
+`Menu daté du ${formaterDateCourte(menu.dateSourceISO)}`;
 
-        if (
-            menu.sauvegardeForcee === true
-            &&
-            menu.dateSourceISO
-            &&
-            menu.dateSourceISO !==
-            dateSelectionnee
-        ) {
 
-            const source =
-                document.createElement(
-                    "div"
-                );
+element.appendChild(
+source
+);
 
+}
 
-            source.className =
-                "date-source";
 
+if (
+menu.disponible === false
+) {
 
-            source.textContent =
-                `Menu daté du ${formaterDateCourte(menu.dateSourceISO)}`;
+const statut =
+document.createElement(
+"div"
+);
 
 
-            element.appendChild(
-                source
-            );
+statut.className =
+"statut-menu visible";
 
-        }
 
+statut.textContent =
+menu.message
+||
+"Menu non disponible";
 
 
-        if (
-            menu.disponible === false
-        ) {
+element.appendChild(
+statut
+);
 
-            const statut =
-                document.createElement(
-                    "div"
-                );
+}
 
+}
 
-            statut.className =
-                "statut-menu visible";
 
+/*
+=====================================================
+MENUS
+=====================================================
+*/
 
-            statut.textContent =
-                menu.message
-                ||
-                "Menu non disponible";
+function afficherMenus(
+colonnes
+) {
 
+const zoneMenus =
+document.querySelector(
+"#menus"
+);
 
-            element.appendChild(
-                statut
-            );
 
-        }
+zoneMenus.innerHTML = "";
 
-    }
 
+const auMoinsUnMenu =
+colonnes.some(
+colonne =>
+colonne.menu.disponible === true
+);
 
 
-    /*
-    =====================================================
-    MENUS
-    =====================================================
-    */
+if (
+!auMoinsUnMenu
+) {
 
-    function afficherMenus(
-        colonnes
-    ) {
+const message =
+document.createElement(
+"div"
+);
 
-        const zoneMenus =
-            document.querySelector(
-                "#menus"
-            );
 
+message.className =
+"message-global";
 
-        zoneMenus.innerHTML = "";
 
+message.textContent =
+dateSelectionnee === AUJOURD_HUI
+? "Aucun menu n'est disponible pour le moment."
+: "Aucun menu enregistré pour cette date.";
 
-        const auMoinsUnMenu =
-            colonnes.some(
-                colonne =>
-                    colonne.menu.disponible === true
-            );
 
+zoneMenus.appendChild(
+message
+);
 
-        if (
-            !auMoinsUnMenu
-        ) {
 
-            const message =
-                document.createElement(
-                    "div"
-                );
+return;
 
+}
 
-            message.className =
-                "message-global";
 
+categories.forEach(
+categorie => {
 
-            message.textContent =
-                dateSelectionnee === AUJOURD_HUI
-                    ? "Aucun menu n'est disponible pour le moment."
-                    : "Aucun menu enregistré pour cette date.";
+const listes =
+colonnes.map(
+colonne => {
 
+if (
+colonne.menu.disponible === false
+) {
 
-            zoneMenus.appendChild(
-                message
-            );
+return [];
 
+}
 
-            return;
 
-        }
+return (
+colonne.menu[
+categorie.cle
+]
+||
+[]
+);
 
+}
+);
 
 
-        categories.forEach(
-            categorie => {
+const produitsPrixDifferents =
+calculerProduitsPrixDifferentsEntreCantines(
+colonnes,
+categorie.cle
+);
 
-                const listes =
-                    colonnes.map(
-                        colonne => {
 
-                            if (
-                                colonne.menu.disponible === false
-                            ) {
+const nombreLignes =
+Math.max(
+...listes.map(
+liste =>
+liste.length
+)
+);
 
-                                return [];
 
-                            }
+if (
+nombreLignes === 0
+) {
 
+return;
 
-                            return (
-                                colonne.menu[
-                                    categorie.cle
-                                ]
-                                ||
-                                []
-                            );
+}
 
-                        }
-                    );
 
+const section =
+document.createElement(
+"section"
+);
 
-                const produitsPrixDifferents =
-                    calculerProduitsPrixDifferentsEntreCantines(
-                        colonnes,
-                        categorie.cle
-                    );
 
+section.className =
+"categorie-section";
 
-                const nombreLignes =
-                    Math.max(
-                        ...listes.map(
-                            liste =>
-                                liste.length
-                        )
-                    );
 
+const titre =
+document.createElement(
+"h2"
+);
 
-                if (
-                    nombreLignes === 0
-                ) {
 
-                    return;
+titre.className =
+"categorie-titre";
 
-                }
 
+titre.textContent =
+categorie.titre;
 
-                const section =
-                    document.createElement(
-                        "section"
-                    );
 
+section.appendChild(
+titre
+);
 
-                section.className =
-                    "categorie-section";
 
+for (
+let i = 0;
+i < nombreLignes;
+i++
+) {
 
-                const titre =
-                    document.createElement(
-                        "h2"
-                    );
+const ligne =
+document.createElement(
+"div"
+);
 
 
-                titre.className =
-                    "categorie-titre";
+ligne.className =
+"ligne-plat";
 
 
-                titre.textContent =
-                    categorie.titre;
+colonnes.forEach(
+(
+colonne,
+index
+) => {
 
+const plat =
+listes[
+index
+][i];
 
-                section.appendChild(
-                    titre
-                );
 
+const cellule =
+creerPlat(
+plat,
+colonne.restaurant,
+Boolean(
+plat
+&&
+produitsPrixDifferents.has(
+normaliserNomPourComparaisonPrix(
+plat.nom
+)
+)
+)
+);
 
-                for (
-                    let i = 0;
-                    i < nombreLignes;
-                    i++
-                ) {
 
-                    const ligne =
-                        document.createElement(
-                            "div"
-                        );
+if (
+colonne.finGroupe
+&&
+modeVersionsMultiples
+) {
 
+cellule.classList.add(
+"fin-groupe"
+);
 
-                    ligne.className =
-                        "ligne-plat";
+}
 
 
-                    colonnes.forEach(
-                        (
-                            colonne,
-                            index
-                        ) => {
+ligne.appendChild(
+cellule
+);
 
-                            const plat =
-                                listes[
-                                    index
-                                ][i];
+}
+);
 
 
-                            const cellule =
-                                creerPlat(
-                                    plat,
-                                    colonne.restaurant,
-                                    Boolean(
-                                        plat
-                                        &&
-                                        produitsPrixDifferents.has(
-                                            normaliserNomPourComparaisonPrix(
-                                                plat.nom
-                                            )
-                                        )
-                                    )
-                                );
+section.appendChild(
+ligne
+);
 
+}
 
-                            if (
-                                colonne.finGroupe
-                                &&
-                                modeVersionsMultiples
-                            ) {
 
-                                cellule.classList.add(
-                                    "fin-groupe"
-                                );
+zoneMenus.appendChild(
+section
+);
 
-                            }
+}
+);
 
+}
 
-                            ligne.appendChild(
-                                cellule
-                            );
 
-                        }
-                    );
+function creerPlat(
+plat,
+restaurant,
+prixDifferentCantines = false
+) {
 
+const element =
+document.createElement(
+"article"
+);
 
-                    section.appendChild(
-                        ligne
-                    );
 
-                }
+element.className =
+`plat restaurant-${restaurant}`;
 
 
-                zoneMenus.appendChild(
-                    section
-                );
+if (!plat) {
 
-            }
-        );
+element.classList.add(
+"plat-vide"
+);
 
-    }
 
+return element;
 
+}
 
-    function creerPlat(
-        plat,
-        restaurant,
-        prixDifferentCantines = false
-    ) {
 
-        const element =
-            document.createElement(
-                "article"
-            );
+const nom =
+document.createElement(
+"div"
+);
 
 
-        element.className =
-            `plat restaurant-${restaurant}`;
+nom.className =
+"nom";
 
 
-        if (!plat) {
+nom.textContent =
+plat.nom;
 
-            element.classList.add(
-                "plat-vide"
-            );
 
+const seriePresence =
+Number(
+plat.seriePresence
+);
 
-            return element;
 
-        }
+if (
+Number.isFinite(
+seriePresence
+)
+&&
+seriePresence >= 2
+) {
 
+const repetition =
+document.createElement(
+"span"
+);
 
-        const nom =
-            document.createElement(
-                "div"
-            );
 
+repetition.className =
+"repetition-presence";
 
-        nom.className =
-            "nom";
 
+const fleche =
+document.createElement(
+"span"
+);
 
-        nom.textContent =
-            plat.nom;
 
-        const seriePresence =
-            Number(
-                plat.seriePresence
-            );
+fleche.className =
+"repetition-fleche";
 
-        if (
-            Number.isFinite(
-                seriePresence
-            )
-            &&
-            seriePresence >= 2
-        ) {
 
-            const repetition =
-                document.createElement(
-                    "span"
-                );
+fleche.textContent =
+"↻";
 
 
-            repetition.className =
-                "repetition-presence";
+const exposant =
+document.createElement(
+"sup"
+);
 
 
-            const fleche =
-                document.createElement(
-                    "span"
-                );
+exposant.textContent =
+seriePresence > 9
+? "9+"
+: seriePresence;
 
 
-            fleche.className =
-                "repetition-fleche";
+repetition.appendChild(
+fleche
+);
 
 
-            fleche.textContent =
-                "↻";
+repetition.appendChild(
+exposant
+);
 
 
-            const exposant =
-                document.createElement(
-                    "sup"
-                );
+repetition.title =
+`Présent ${seriePresence} jours de cantine consécutifs`;
 
 
-            exposant.textContent =
-                seriePresence > 9
-                    ? "9+"
-                    : seriePresence;
+repetition.classList.add(
+"indicateur-info"
+);
 
 
-            repetition.appendChild(
-                fleche
-            );
+repetition.dataset.info =
+repetition.title;
 
 
-            repetition.appendChild(
-                exposant
-            );
+nom.appendChild(
+repetition
+);
 
+}
 
-            repetition.title =
-                `Présent ${seriePresence} jours de cantine consécutifs`;
 
+const prix =
+document.createElement(
+"div"
+);
 
-            nom.appendChild(
-                repetition
-            );
 
-        }
+prix.className =
+"prix";
 
 
-        const prix =
-            document.createElement(
-                "div"
-            );
+prix.appendChild(
+document.createTextNode(
+plat.prix || ""
+)
+);
 
 
-        prix.className =
-            "prix";
+if (
+plat.variation === "hausse"
+||
+plat.variation === "baisse"
+) {
 
+if (
+plat.comparaisonAutreCantine === true
+) {
 
-        prix.appendChild(
-            document.createTextNode(
-                plat.prix || ""
-            )
-        );
+const avertissement =
+document.createElement(
+"span"
+);
 
 
-        if (
-            plat.variation === "hausse"
-            ||
-            plat.variation === "baisse"
-        ) {
+avertissement.className =
+"avertissement-comparaison";
 
-            if (
-                plat.comparaisonAutreCantine === true
-            ) {
 
-                const avertissement =
-                    document.createElement(
-                        "span"
-                    );
+avertissement.textContent =
+"⚠";
 
 
-                avertissement.className =
-                    "avertissement-comparaison";
+avertissement.title =
+creerTitreComparaisonPrix(
+plat,
+restaurant,
+true
+);
 
 
-                avertissement.textContent =
-                    "⚠";
+avertissement.classList.add(
+"indicateur-info"
+);
 
 
-                avertissement.title =
-                    creerTitreComparaisonPrix(
-                        plat,
-                        restaurant,
-                        true
-                    );
+avertissement.dataset.info =
+avertissement.title;
 
 
-                prix.appendChild(
-                    avertissement
-                );
+prix.appendChild(
+avertissement
+);
 
-            }
+}
 
 
-            const variation =
-                document.createElement(
-                    "span"
-                );
+const variation =
+document.createElement(
+"span"
+);
 
 
-            variation.className =
-                `variation-prix ${plat.variation}`;
+variation.className =
+`variation-prix ${plat.variation}`;
 
 
-            variation.textContent =
-                plat.variation === "hausse"
-                    ? "↑"
-                    : "↓";
+variation.textContent =
+plat.variation === "hausse"
+? "↑"
+: "↓";
 
 
-            variation.title =
-                creerTitreComparaisonPrix(
-                    plat,
-                    restaurant,
-                    plat.comparaisonAutreCantine === true
-                );
+variation.title =
+creerTitreComparaisonPrix(
+plat,
+restaurant,
+plat.comparaisonAutreCantine === true
+);
 
 
-            prix.appendChild(
-                variation
-            );
+variation.classList.add(
+"indicateur-info"
+);
 
-        }
 
+variation.dataset.info =
+variation.title;
 
-        if (
-            prixDifferentCantines
-        ) {
 
-            const difference =
-                document.createElement(
-                    "span"
-                );
+prix.appendChild(
+variation
+);
 
+}
 
-            difference.className =
-                "difference-cantines";
 
+if (
+prixDifferentCantines
+) {
 
-            difference.textContent =
-                "≠";
+const difference =
+document.createElement(
+"span"
+);
 
 
-            difference.title =
-                "Prix différent entre les deux cantines pour ce produit à cette date";
+difference.className =
+"difference-cantines";
 
 
-            prix.appendChild(
-                difference
-            );
+difference.textContent =
+"≠";
 
-        }
 
+difference.title =
+"Prix différent entre les deux cantines pour ce produit à cette date";
 
-        element.appendChild(
-            nom
-        );
 
+difference.classList.add(
+"indicateur-info"
+);
 
-        element.appendChild(
-            prix
-        );
 
+difference.dataset.info =
+difference.title;
 
-        return element;
 
-    }
+prix.appendChild(
+difference
+);
 
+}
 
 
-    function creerTitreComparaisonPrix(
-        plat,
-        restaurant,
-        autreCantine
-    ) {
+element.appendChild(
+nom
+);
 
-        const prixPrecedent =
-            Number(
-                plat.prixPrecedent
-            );
 
+element.appendChild(
+prix
+);
 
-        const prixTexte =
-            Number.isFinite(
-                prixPrecedent
-            )
-                ? formaterPrix(
-                    prixPrecedent
-                )
-                : "prix précédent inconnu";
 
+return element;
 
-        const dateTexte =
-            plat.dateReference
-                ? ` le ${formaterDateCourte(plat.dateReference)}`
-                : "";
+}
 
 
-        if (
-            autreCantine
-        ) {
+function creerTitreComparaisonPrix(
+plat,
+restaurant,
+autreCantine
+) {
 
-            const restaurantReference =
-                plat.restaurantReference
-                ||
-                (restaurant === "4704" ? "4503" : "4704");
+const prixPrecedent =
+Number(
+plat.prixPrecedent
+);
 
 
-            return (
-                `Comparé au dernier prix connu au ${restaurantReference} : `
-                +
-                `${prixTexte}${dateTexte}`
-            );
+const prixTexte =
+Number.isFinite(
+prixPrecedent
+)
+? formaterPrix(
+prixPrecedent
+)
+: "prix précédent inconnu";
 
-        }
 
+const dateTexte =
+plat.dateReference
+? ` le ${formaterDateCourte(plat.dateReference)}`
+: "";
 
-        return (
-            `Prix précédent dans cette cantine : `
-            +
-            `${prixTexte}${dateTexte}`
-        );
 
-    }
+if (
+autreCantine
+) {
 
+const restaurantReference =
+plat.restaurantReference
+||
+(restaurant === "4704" ? "4503" : "4704");
 
 
-    function calculerProduitsPrixDifferentsEntreCantines(
-        colonnes,
-        categorieCle
-    ) {
+return (
+`Comparé au dernier prix connu au ${restaurantReference} : `
++
+`${prixTexte}${dateTexte}`
+);
 
-        const produits =
-            new Map();
+}
 
 
-        colonnes.forEach(
-            colonne => {
+return (
+`Prix précédent dans cette cantine : `
++
+`${prixTexte}${dateTexte}`
+);
 
-                if (
-                    !colonne.menu
-                    ||
-                    colonne.menu.disponible === false
-                ) {
-                    return;
-                }
+}
 
 
-                const liste =
-                    colonne.menu[
-                        categorieCle
-                    ]
-                    ||
-                    [];
+function calculerProduitsPrixDifferentsEntreCantines(
+colonnes,
+categorieCle
+) {
 
+const produits =
+new Map();
 
-                liste.forEach(
-                    element => {
 
-                        const prix =
-                            convertirPrix(
-                                element.prix
-                            );
+colonnes.forEach(
+colonne => {
 
+if (
+!colonne.menu
+||
+colonne.menu.disponible === false
+) {
 
-                        if (
-                            !Number.isFinite(
-                                prix
-                            )
-                        ) {
-                            return;
-                        }
+return;
 
+}
 
-                        const cle =
-                            normaliserNomPourComparaisonPrix(
-                                element.nom
-                            );
 
+const liste =
+colonne.menu[
+categorieCle
+]
+||
+[];
 
-                        if (!cle) {
-                            return;
-                        }
 
+liste.forEach(
+element => {
 
-                        if (
-                            !produits.has(
-                                cle
-                            )
-                        ) {
+const prix =
+convertirPrix(
+element.prix
+);
 
-                            produits.set(
-                                cle,
-                                {
-                                    "4704": new Set(),
-                                    "4503": new Set()
-                                }
-                            );
 
-                        }
+if (
+!Number.isFinite(
+prix
+)
+) {
 
+return;
 
-                        produits.get(
-                            cle
-                        )[
-                            colonne.restaurant
-                        ].add(
-                            prix.toFixed(4)
-                        );
+}
 
-                    }
-                );
 
-            }
-        );
+const cle =
+normaliserNomPourComparaisonPrix(
+element.nom
+);
 
 
-        const differences =
-            new Set();
+if (!cle) {
 
+return;
 
-        produits.forEach(
-            (
-                valeurs,
-                cle
-            ) => {
+}
 
-                if (
-                    valeurs["4704"].size === 0
-                    ||
-                    valeurs["4503"].size === 0
-                ) {
-                    return;
-                }
 
+if (
+!produits.has(
+cle
+)
+) {
 
-                let differenceTrouvee =
-                    false;
+produits.set(
+cle,
+{
+"4704": new Set(),
+"4503": new Set()
+}
+);
 
+}
 
-                for (
-                    const prix4704
-                    of valeurs["4704"]
-                ) {
 
-                    for (
-                        const prix4503
-                        of valeurs["4503"]
-                    ) {
+produits.get(
+cle
+)[
+colonne.restaurant
+].add(
+prix.toFixed(4)
+);
 
-                        if (
-                            Math.abs(
-                                Number(prix4704)
-                                -
-                                Number(prix4503)
-                            )
-                            >
-                            0.0001
-                        ) {
+}
+);
 
-                            differenceTrouvee =
-                                true;
+}
+);
 
-                            break;
 
-                        }
+const differences =
+new Set();
 
-                    }
 
+produits.forEach(
+(
+valeurs,
+cle
+) => {
 
-                    if (
-                        differenceTrouvee
-                    ) {
-                        break;
-                    }
+if (
+valeurs["4704"].size === 0
+||
+valeurs["4503"].size === 0
+) {
 
-                }
+return;
 
+}
 
-                if (
-                    differenceTrouvee
-                ) {
 
-                    differences.add(
-                        cle
-                    );
+let differenceTrouvee =
+false;
 
-                }
 
-            }
-        );
+for (
+const prix4704
+of valeurs["4704"]
+) {
 
+for (
+const prix4503
+of valeurs["4503"]
+) {
 
-        return differences;
+if (
+Math.abs(
+Number(prix4704)
+-
+Number(prix4503)
+)
+>
+0.0001
+) {
 
-    }
+differenceTrouvee =
+true;
 
 
+break;
 
-    function normaliserNomPourComparaisonPrix(
-        texte
-    ) {
+}
 
-        return String(
-            texte
-            ||
-            ""
-        )
+}
 
-            .normalize(
-                "NFD"
-            )
 
-            .replace(
-                /[\u0300-\u036f]/g,
-                ""
-            )
+if (
+differenceTrouvee
+) {
 
-            .replace(
-                /[’`]/g,
-                "'"
-            )
+break;
 
-            .toLowerCase()
+}
 
-            .replace(
-                /\s+/g,
-                " "
-            )
+}
 
-            .trim();
 
-    }
+if (
+differenceTrouvee
+) {
 
+differences.add(
+cle
+);
 
+}
 
-    /*
-    =====================================================
-    PRIX
-    =====================================================
-    */
+}
+);
 
-    function calculerPrixMoyen(
-        elements
-    ) {
 
-        const prix =
-            elements
+return differences;
 
-                .map(
-                    element =>
-                        convertirPrix(
-                            element.prix
-                        )
-                )
+}
 
-                .filter(
-                    valeur =>
-                        Number.isFinite(
-                            valeur
-                        )
-                );
 
+function normaliserNomPourComparaisonPrix(
+texte
+) {
 
-        if (
-            prix.length === 0
-        ) {
+return String(
+texte
+||
+""
+)
 
-            return null;
+.normalize(
+"NFD"
+)
 
-        }
+.replace(
+/[\u0300-\u036f]/g,
+""
+)
 
+.replace(
+/[’`]/g,
+"'"
+)
 
-        const total =
-            prix.reduce(
-                (
-                    somme,
-                    valeur
-                ) =>
-                    somme + valeur,
-                0
-            );
+.toLowerCase()
 
+.replace(
+/\s+/g,
+" "
+)
 
-        return (
-            total /
-            prix.length
-        );
+.trim();
 
-    }
+}
 
 
+/*
+=====================================================
+PRIX
+=====================================================
+*/
 
-    function convertirPrix(
-        prix
-    ) {
+function calculerPrixMoyen(
+elements
+) {
 
-        if (!prix) {
-            return NaN;
-        }
+const prix =
+elements
 
+.map(
+element =>
+convertirPrix(
+element.prix
+)
+)
 
-        const resultat =
-            String(prix)
-                .replace(
-                    /\u00a0/g,
-                    " "
-                )
-                .match(
-                    /[0-9]+(?:[.,][0-9]+)?/
-                );
+.filter(
+valeur =>
+Number.isFinite(
+valeur
+)
+);
 
 
-        if (!resultat) {
-            return NaN;
-        }
+if (
+prix.length === 0
+) {
 
+return null;
 
-        return parseFloat(
-            resultat[0]
-                .replace(
-                    ",",
-                    "."
-                )
-        );
+}
 
-    }
 
+const total =
+prix.reduce(
+(
+somme,
+valeur
+) =>
+somme + valeur,
+0
+);
 
 
-    function formaterPrix(
-        prix
-    ) {
+return (
+total /
+prix.length
+);
 
-        return new Intl.NumberFormat(
-            "fr-FR",
-            {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            }
-        ).format(prix)
-        +
-        " €";
+}
 
-    }
 
+function convertirPrix(
+prix
+) {
 
+if (!prix) {
 
-    /*
-    =====================================================
-    AUTRES OUTILS
-    =====================================================
-    */
+return NaN;
 
-    function extraireHeureMiseAJour(
-        menu
-    ) {
+}
 
-        if (
-            !menu
-            ||
-            !menu.miseAJour
-        ) {
 
-            return "";
+const resultat =
+String(prix)
 
-        }
+.replace(
+/\u00a0/g,
+" "
+)
 
+.match(
+/[0-9]+(?:[.,][0-9]+)?/
+);
 
-        const resultat =
-            String(
-                menu.miseAJour
-            )
-            .match(
-                /([0-2]?\d:[0-5]\d)/
-            );
 
+if (!resultat) {
 
-        return resultat
-            ? resultat[1]
-            : "";
+return NaN;
 
-    }
+}
 
 
+return parseFloat(
+resultat[0]
+.replace(
+",",
+"."
+)
+);
 
-    function formaterDateCourte(
-        dateISO
-    ) {
+}
 
-        const [
-            annee,
-            mois,
-            jour
-        ] =
-            dateISO
-                .split("-");
 
+function formaterPrix(
+prix
+) {
 
-        return (
-            `${jour}/${mois}/${annee}`
-        );
+return new Intl.NumberFormat(
+"fr-FR",
+{
+minimumFractionDigits: 2,
+maximumFractionDigits: 2
+}
+).format(prix)
++
+" €";
 
-    }
+}
 
 
+/*
+=====================================================
+AUTRES OUTILS
+=====================================================
+*/
 
-    function creerMenuIndisponible(
-        restaurant,
-        message
-    ) {
+function extraireHeureMiseAJour(
+menu
+) {
 
-        return {
+if (
+!menu
+||
+!menu.miseAJour
+) {
 
-            restaurant:
-                restaurant,
+return "";
 
-            disponible:
-                false,
+}
 
-            message:
-                message,
 
-            date:
-                "",
+const resultat =
+String(
+menu.miseAJour
+)
 
-            miseAJour:
-                "",
+.match(
+/([0-2]?\d:[0-5]\d)/
+);
 
-            entrees:
-                [],
 
-            plats:
-                [],
+return resultat
+? resultat[1]
+: "";
 
-            desserts:
-                []
+}
 
-        };
 
-    }
+function formaterDateCourte(
+dateISO
+) {
 
+const [
+annee,
+mois,
+jour
+] =
+dateISO
+.split("-");
 
 
-    /*
-    =====================================================
-    LARGEUR DES COLONNES
-    =====================================================
-    */
+return (
+`${jour}/${mois}/${annee}`
+);
 
-    function ajusterLargeurColonnes() {
+}
 
-        const tableInner =
-            document.querySelector(
-                "#table-inner"
-            );
 
+function creerMenuIndisponible(
+restaurant,
+message
+) {
 
-        /*
-        Deux colonnes classiques sur mobile :
-        50 / 50 comme avant.
-        */
+return {
 
-        if (
-            window.innerWidth <= 600
-            &&
-            !modeVersionsMultiples
-        ) {
+restaurant:
+restaurant,
 
-            tableInner.style.removeProperty(
-                "--col-size"
-            );
+disponible:
+false,
 
+message:
+message,
 
-            return;
+date:
+"",
 
-        }
+miseAJour:
+"",
 
+entrees:
+[],
 
-        let largeurMax =
-            0;
+plats:
+[],
 
+desserts:
+[]
 
+};
 
-        function mesurerTexte(
-            element
-        ) {
+}
 
-            if (
-                !element
-                ||
-                !element.textContent.trim()
-            ) {
 
-                return 0;
+/*
+=====================================================
+LARGEUR DES COLONNES
+=====================================================
+*/
 
-            }
+function ajusterLargeurColonnes() {
 
+const tableInner =
+document.querySelector(
+"#table-inner"
+);
 
-            const style =
-                window.getComputedStyle(
-                    element
-                );
 
+/*
+Deux colonnes classiques sur mobile :
+50 / 50 comme avant.
+*/
 
-            const mesure =
-                document.createElement(
-                    "span"
-                );
+if (
+window.innerWidth <= 600
+&&
+!modeVersionsMultiples
+) {
 
+tableInner.style.removeProperty(
+"--col-size"
+);
 
-            mesure.textContent =
-                element.textContent;
 
+return;
 
-            mesure.style.position =
-                "absolute";
+}
 
 
-            mesure.style.visibility =
-                "hidden";
+let largeurMax =
+0;
 
 
-            mesure.style.whiteSpace =
-                "nowrap";
+function mesurerTexte(
+element
+) {
 
+if (
+!element
+||
+!element.textContent.trim()
+) {
 
-            mesure.style.font =
-                style.font;
+return 0;
 
+}
 
-            mesure.style.fontWeight =
-                style.fontWeight;
 
+const style =
+window.getComputedStyle(
+element
+);
 
-            mesure.style.fontSize =
-                style.fontSize;
 
+const mesure =
+document.createElement(
+"span"
+);
 
-            mesure.style.fontFamily =
-                style.fontFamily;
 
+mesure.textContent =
+element.textContent;
 
-            document.body.appendChild(
-                mesure
-            );
 
+mesure.style.position =
+"absolute";
 
-            const largeur =
-                mesure.getBoundingClientRect()
-                    .width;
 
+mesure.style.visibility =
+"hidden";
 
-            mesure.remove();
 
+mesure.style.whiteSpace =
+"nowrap";
 
-            return largeur;
 
-        }
+mesure.style.font =
+style.font;
 
 
+mesure.style.fontWeight =
+style.fontWeight;
 
-        document.querySelectorAll(
-            ".nom, .prix, .numero-restaurant, .mise-a-jour, .moyenne-prix, .heure-version"
-        )
-        .forEach(
-            element => {
 
-                largeurMax =
-                    Math.max(
-                        largeurMax,
-                        mesurerTexte(
-                            element
-                        )
-                    );
+mesure.style.fontSize =
+style.fontSize;
 
-            }
-        );
 
+mesure.style.fontFamily =
+style.fontFamily;
 
-        let largeurFinale =
-            Math.max(
-                Math.ceil(
-                    largeurMax
-                )
-                +
-                36,
-                180
-            );
 
+document.body.appendChild(
+mesure
+);
 
-        /*
-        Avec plusieurs versions sur téléphone,
-        on limite la taille des colonnes et
-        on permet le défilement horizontal.
-        */
 
-        if (
-            window.innerWidth <= 600
-            &&
-            modeVersionsMultiples
-        ) {
+const largeur =
+mesure.getBoundingClientRect()
+.width;
 
-            largeurFinale =
-                Math.max(
-                    165,
-                    Math.min(
-                        largeurFinale,
-                        220
-                    )
-                );
 
-        }
+mesure.remove();
 
 
-        tableInner.style.setProperty(
-            "--col-size",
-            `${largeurFinale}px`
-        );
+return largeur;
 
-    }
+}
 
 
+document.querySelectorAll(
+".nom, .prix, .numero-restaurant, .mise-a-jour, .moyenne-prix, .heure-version"
+)
 
-    /*
-    =====================================================
-    DÉMARRAGE
-    =====================================================
-    */
+.forEach(
+element => {
 
-    initialiserCalendrier();
+largeurMax =
+Math.max(
+largeurMax,
+mesurerTexte(
+element
+)
+);
 
+}
+);
 
-    chargerMenus(
-        AUJOURD_HUI
-    );
+
+let largeurFinale =
+Math.max(
+Math.ceil(
+largeurMax
+)
++
+36,
+180
+);
+
+
+/*
+Avec plusieurs versions sur téléphone,
+on limite la taille des colonnes et
+on permet le défilement horizontal.
+*/
+
+if (
+window.innerWidth <= 600
+&&
+modeVersionsMultiples
+) {
+
+largeurFinale =
+Math.max(
+165,
+Math.min(
+largeurFinale,
+220
+)
+);
+
+}
+
+
+tableInner.style.setProperty(
+"--col-size",
+`${largeurFinale}px`
+);
+
+}
+
+
+/*
+=====================================================
+INFO DES INDICATEURS SUR ÉCRAN TACTILE
+=====================================================
+*/
+
+function initialiserInfosIndicateurs() {
+
+const bulle =
+document.querySelector(
+"#info-indicateur"
+);
+
+
+function fermerBulle() {
+
+bulle.classList.remove(
+"visible"
+);
+
+
+bulle.setAttribute(
+"aria-hidden",
+"true"
+);
+
+}
+
+
+function afficherBulle(
+indicateur
+) {
+
+const texte =
+indicateur.dataset.info;
+
+
+if (!texte) {
+
+return;
+
+}
+
+
+bulle.textContent =
+texte;
+
+
+bulle.classList.add(
+"visible"
+);
+
+
+bulle.setAttribute(
+"aria-hidden",
+"false"
+);
+
+
+requestAnimationFrame(
+function () {
+
+const rect =
+indicateur.getBoundingClientRect();
+
+
+const largeur =
+bulle.offsetWidth;
+
+
+const hauteur =
+bulle.offsetHeight;
+
+
+let gauche =
+rect.left
++
+rect.width / 2
+-
+largeur / 2;
+
+
+gauche =
+Math.max(
+8,
+Math.min(
+gauche,
+window.innerWidth
+-
+largeur
+-
+8
+)
+);
+
+
+let haut =
+rect.top
+-
+hauteur
+-
+10;
+
+
+if (
+haut < 8
+) {
+
+haut =
+rect.bottom
++
+10;
+
+}
+
+
+bulle.style.left =
+`${gauche}px`;
+
+
+bulle.style.top =
+`${haut}px`;
+
+}
+);
+
+}
+
+
+document.addEventListener(
+"click",
+function (event) {
+
+const indicateur =
+event.target.closest(
+".indicateur-info"
+);
+
+
+if (indicateur) {
+
+event.stopPropagation();
+
+
+afficherBulle(
+indicateur
+);
+
+
+return;
+
+}
+
+
+fermerBulle();
+
+}
+);
+
+
+window.addEventListener(
+"scroll",
+fermerBulle,
+true
+);
+
+
+window.addEventListener(
+"resize",
+fermerBulle
+);
+
+}
+
+
+/*
+=====================================================
+DÉMARRAGE
+=====================================================
+*/
+
+initialiserCalendrier();
+
+
+initialiserInfosIndicateurs();
+
+
+chargerMenus(
+AUJOURD_HUI
+);
 
 </script>
 

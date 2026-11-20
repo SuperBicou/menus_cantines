@@ -1,1026 +1,1169 @@
 * {
-    box-sizing: border-box;
+box-sizing: border-box;
 }
 
 
 html,
 body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    min-height: 100%;
+margin: 0;
+padding: 0;
+width: 100%;
+min-height: 100%;
 }
 
 
 body {
-    min-height: 100vh;
+min-height: 100vh;
 
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
+display: flex;
+justify-content: center;
+align-items: flex-start;
 
-    font-family: Arial, sans-serif;
+font-family: Arial, sans-serif;
 
-    background: #eef2f6;
-    color: #1f2937;
+background: #eef2f6;
+color: #1f2937;
 }
 
 
-
 /* =============================
-   CONTENEUR
+CONTENEUR
 ============================= */
 
 .container {
-    width: fit-content;
-    max-width: calc(100% - 30px);
+width: fit-content;
+max-width: calc(100% - 30px);
 
-    margin: 25px auto;
+margin: 25px auto;
 
-    background: white;
+background: white;
 
-    border-radius: 16px;
-    overflow: hidden;
+border-radius: 16px;
+overflow: hidden;
 
-    box-shadow:
-        0 12px 35px
-        rgba(15, 23, 42, 0.10);
+box-shadow:
+0 12px 35px
+rgba(15, 23, 42, 0.10);
 }
 
 
-
 /* =============================
-   EN-TÊTE
+EN-TÊTE
 ============================= */
 
 .page-header {
-    padding: 14px 10px 11px;
+padding: 14px 10px 11px;
 
-    text-align: center;
+text-align: center;
 
-    background: #1e293b;
-    color: white;
+background: #1e293b;
+color: white;
 }
 
 
 h1 {
-    margin: 0;
-    font-size: 22px;
+margin: 0;
+font-size: 22px;
 }
 
 
-
 /* =============================
-   DATE
+DATE
 ============================= */
 
 .date-selection {
-    display: inline-block;
+display: inline-block;
 
-    margin-top: 4px;
+margin-top: 4px;
 
-    cursor: pointer;
-    user-select: none;
+cursor: pointer;
+user-select: none;
 }
 
 
 .date {
-    font-size: 12px;
+font-size: 12px;
 
-    color: #cbd5e1;
+color: #cbd5e1;
 
-    cursor: pointer;
-    user-select: none;
+cursor: pointer;
+user-select: none;
 
-    border-bottom:
-        1px dashed
-        rgba(203, 213, 225, 0.55);
+border-bottom:
+1px dashed
+rgba(203, 213, 225, 0.55);
 }
 
 
 .date-selection:hover .date {
-    color: white;
-    border-bottom-color: white;
+color: white;
+border-bottom-color: white;
 }
 
 
-
 /* =============================
-   NAVIGATION DE DATE
+NAVIGATION DE DATE
 ============================= */
 
 .navigation-date {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 7px;
 
-    margin-top: 4px;
+margin-top: 4px;
 }
 
 
 .navigation-date .date-selection {
-    margin-top: 0;
+margin-top: 0;
 }
 
 
 .bouton-date {
-    width: 26px;
-    height: 18px;
+width: 26px;
+height: 18px;
 
-    padding: 0;
+padding: 0;
 
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+display: inline-flex;
+align-items: center;
+justify-content: center;
 
-    border: none;
-    border-radius: 6px;
+border: none;
+border-radius: 6px;
 
-    background: transparent;
-    color: #cbd5e1;
+background: transparent;
+color: #cbd5e1;
 
-    font-family: inherit;
-    font-size: 19px;
-    line-height: 12px;
-    font-weight: 700;
+font-family: inherit;
+font-size: 19px;
+line-height: 12px;
+font-weight: 700;
 
-    cursor: pointer;
-    user-select: none;
+cursor: pointer;
+user-select: none;
 
-    transform: translateY(1px);
+transform: translateY(1px);
 }
 
 
 .bouton-date:hover:not(:disabled) {
-    color: white;
-    background: rgba(255, 255, 255, 0.10);
+color: white;
+background: rgba(255, 255, 255, 0.10);
 }
 
 
 .bouton-date:disabled {
-    opacity: 0.25;
-    cursor: default;
+opacity: 0.25;
+cursor: default;
 }
 
 
 /* =============================
-   ZONE DE TABLEAU
+LIEN FOOD TRUCK / LIENS CANTINES
+============================= */
+
+.outils-pratiques {
+display: flex;
+align-items: center;
+justify-content: center;
+
+padding: 7px 10px;
+
+background: #f8fafc;
+
+border-bottom:
+1px solid
+#e2e8f0;
+
+font-size: 11px;
+}
+
+
+.lien-food-truck {
+min-height: 28px;
+
+display: inline-flex;
+align-items: center;
+justify-content: center;
+
+padding: 5px 9px;
+
+border:
+1px solid
+#cbd5e1;
+
+border-radius: 7px;
+
+background: white;
+color: #334155;
+
+font: inherit;
+font-weight: 700;
+
+text-decoration: none;
+
+cursor: pointer;
+
+user-select: none;
+-webkit-user-select: none;
+}
+
+
+.lien-food-truck:hover {
+background: #eef2f6;
+}
+
+
+.lien-restaurant {
+color: inherit;
+
+text-decoration:
+underline
+dotted;
+
+text-underline-offset: 3px;
+
+cursor: pointer;
+}
+
+
+.lien-restaurant:hover,
+.lien-restaurant:focus-visible {
+text-decoration-style: solid;
+}
+
+
+/* =============================
+ZONE DE TABLEAU
 ============================= */
 
 .table-scroll {
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
+max-width: 100%;
+overflow-x: auto;
+overflow-y: hidden;
 }
 
 
 .table-inner {
-    --nb-cols: 2;
-    --col-size: 180px;
+--nb-cols: 2;
+--col-size: 180px;
 
-    width: fit-content;
-    min-width: 100%;
+width: fit-content;
+min-width: 100%;
 }
 
 
 .table-inner.multiple {
-    min-width: max-content;
+min-width: max-content;
 }
 
 
-
 /* =============================
-   EN-TÊTES - MODE SIMPLE
+EN-TÊTES - MODE SIMPLE
 ============================= */
 
 .restaurants.mode-simple {
-    display: grid;
+display: grid;
 
-    grid-template-columns:
-        var(--col-size)
-        var(--col-size);
+grid-template-columns:
+var(--col-size)
+var(--col-size);
 }
 
 
 .restaurant {
-    padding: 7px 5px;
+padding: 7px 5px;
 
-    text-align: center;
+text-align: center;
 
-    font-weight: 800;
+font-weight: 800;
 }
 
 
 .numero-restaurant {
-    font-size: 19px;
+font-size: 19px;
 }
 
 
-
 /* =============================
-   EN-TÊTES - PLUSIEURS VERSIONS
+EN-TÊTES - PLUSIEURS VERSIONS
 ============================= */
 
 .groupes-restaurants,
 .versions-entetes {
-    display: grid;
+display: grid;
 
-    grid-template-columns:
-        repeat(
-            var(--nb-cols),
-            var(--col-size)
-        );
+grid-template-columns:
+repeat(
+var(--nb-cols),
+var(--col-size)
+);
 }
 
 
 .groupe-restaurant {
-    padding: 8px 5px;
+padding: 8px 5px;
 
-    text-align: center;
+text-align: center;
 
-    font-size: 18px;
-    font-weight: 800;
+font-size: 18px;
+font-weight: 800;
 
-    border-bottom:
-        1px solid
-        rgba(100, 116, 139, 0.20);
+border-bottom:
+1px solid
+rgba(100, 116, 139, 0.20);
 }
 
 
 .version-entete {
-    min-width: 0;
+min-width: 0;
 
-    padding: 7px 6px;
+padding: 7px 6px;
 
-    text-align: center;
+text-align: center;
 }
 
 
 .heure-version {
-    font-size: 12px;
-    font-weight: 800;
+font-size: 12px;
+font-weight: 800;
 }
 
 
 .version-entete.fin-groupe {
-    border-right:
-        2px solid
-        #94a3b8;
+border-right:
+2px solid
+#94a3b8;
 }
 
 
-
 /* =============================
-   COULEURS RESTAURANTS
+COULEURS RESTAURANTS
 ============================= */
 
 .restaurant-4704 {
-    background: #fff4e8;
-    color: #b45309;
+background: #fff4e8;
+color: #b45309;
 }
 
 
 .restaurant-4503 {
-    background: #edf6ff;
-    color: #1d4ed8;
+background: #edf6ff;
+color: #1d4ed8;
 }
 
 
-
 /* =============================
-   MISE À JOUR
+MISE À JOUR
 ============================= */
 
 .mise-a-jour {
-    display: none;
+display: none;
 
-    margin-top: 3px;
+margin-top: 3px;
 
-    font-size: 10px;
-    font-weight: 500;
+font-size: 10px;
+font-weight: 500;
 
-    opacity: 0.75;
+opacity: 0.75;
 }
 
 
 .mise-a-jour.visible {
-    display: block;
+display: block;
 }
 
 
-
 /* =============================
-   MOYENNES
+MOYENNES
 ============================= */
 
 .moyennes-prix {
-    display: none;
+display: none;
 
-    margin-top: 5px;
-    padding-top: 4px;
+margin-top: 5px;
+padding-top: 4px;
 
-    border-top:
-        1px solid
-        rgba(100, 116, 139, 0.20);
+border-top:
+1px solid
+rgba(100, 116, 139, 0.20);
 }
 
 
 .moyennes-prix.visible {
-    display: block;
+display: block;
 }
 
 
 .moyenne-prix {
-    font-size: 10px;
-    line-height: 1.4;
+font-size: 10px;
+line-height: 1.4;
 
-    font-weight: 700;
+font-weight: 700;
 }
 
 
-
 /* =============================
-   DATE SOURCE
+DATE SOURCE
 ============================= */
 
 .date-source {
-    margin-top: 4px;
+margin-top: 4px;
 
-    font-size: 9px;
-    font-weight: 600;
+font-size: 9px;
+font-weight: 600;
 
-    color: #b91c1c;
+color: #b91c1c;
 }
 
 
-
 /* =============================
-   MENU INDISPONIBLE
+MENU INDISPONIBLE
 ============================= */
 
 .statut-menu {
-    display: none;
+display: none;
 
-    margin-top: 4px;
+margin-top: 4px;
 
-    font-size: 10px;
-    font-weight: 700;
+font-size: 10px;
+font-weight: 700;
 
-    color: #b91c1c;
+color: #b91c1c;
 }
 
 
 .statut-menu.visible {
-    display: block;
+display: block;
 }
 
 
-
 /* =============================
-   CATÉGORIES
+CATÉGORIES
 ============================= */
 
 .categorie-section {
-    border-top:
-        1px solid
-        #dbe1e8;
+border-top:
+1px solid
+#dbe1e8;
 }
 
 
 .categorie-titre {
-    margin: 0;
+margin: 0;
 
-    padding: 7px 5px;
+padding: 7px 5px;
 
-    text-align: center;
+text-align: center;
 
-    font-size: 13px;
-    font-weight: 800;
+font-size: 13px;
+font-weight: 800;
 
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
+text-transform: uppercase;
+letter-spacing: 0.07em;
 
-    color: white;
-    background: #334155;
+color: white;
+background: #334155;
 }
 
 
-
 /* =============================
-   LIGNES
+LIGNES
 ============================= */
 
 .ligne-plat {
-    display: grid;
+display: grid;
 
-    grid-template-columns:
-        repeat(
-            var(--nb-cols),
-            var(--col-size)
-        );
+grid-template-columns:
+repeat(
+var(--nb-cols),
+var(--col-size)
+);
 
-    align-items: stretch;
+align-items: stretch;
 }
 
 
-
 /* =============================
-   PLATS
+PLATS
 ============================= */
 
 .plat {
-    min-width: 0;
+min-width: 0;
 
-    padding: 7px 9px;
+padding: 7px 9px;
 
-    text-align: center;
+text-align: center;
 
-    border-bottom:
-        1px solid
-        rgba(148, 163, 184, 0.28);
+border-bottom:
+1px solid
+rgba(148, 163, 184, 0.28);
 }
 
 
 .plat.restaurant-4704 {
-    background: #fffaf5;
+background: #fffaf5;
 }
 
 
 .plat.restaurant-4503 {
-    background: #f7fbff;
+background: #f7fbff;
 }
 
 
 .plat.fin-groupe {
-    border-right:
-        2px solid
-        #94a3b8;
+border-right:
+2px solid
+#94a3b8;
 }
 
 
 .ligne-plat:last-child .plat {
-    border-bottom: none;
+border-bottom: none;
 }
 
 
-
 /* =============================
-   NOM / PRIX
+NOM / PRIX
 ============================= */
 
 .nom {
-    font-size: 13px;
-    line-height: 1.25;
+font-size: 13px;
+line-height: 1.25;
 
-    text-align: center;
+text-align: center;
 
-    white-space: nowrap;
+white-space: nowrap;
 }
 
 
 .prix {
-    margin-top: 2px;
+margin-top: 2px;
 
-    text-align: center;
+text-align: center;
 
-    font-size: 12px;
-    font-weight: 800;
+font-size: 12px;
+font-weight: 800;
 }
 
 
 .restaurant-4704 .prix {
-    color: #b45309;
+color: #b45309;
 }
 
 
 .restaurant-4503 .prix {
-    color: #1d4ed8;
+color: #1d4ed8;
 }
 
+
 /* =============================
-   PRÉSENCE JOURS CONSÉCUTIFS
+PRÉSENCE JOURS CONSÉCUTIFS
 ============================= */
 
 .repetition-presence {
-    display: inline-flex;
-    align-items: flex-start;
+display: inline-flex;
+align-items: flex-start;
 
-    margin-left: 5px;
+margin-left: 5px;
 
-    color: #64748b;
+color: #64748b;
 
-    font-weight: 800;
+font-weight: 800;
 
-    white-space: nowrap;
+white-space: nowrap;
 
-    cursor: help;
+cursor: help;
 }
 
 
 .repetition-fleche {
-    font-size: 14px;
-    line-height: 1;
+font-size: 14px;
+line-height: 1;
 }
 
 
 .repetition-presence sup {
-    position: relative;
-    top: -0.35em;
+position: relative;
+top: -0.35em;
 
-    margin-left: 1px;
+margin-left: 1px;
 
-    font-size: 8px;
-    line-height: 1;
+font-size: 8px;
+line-height: 1;
 
-    font-weight: 900;
+font-weight: 900;
 }
 
+
 /* =============================
-   VARIATION DES PRIX
+VARIATION DES PRIX
 ============================= */
 
 .variation-prix {
-    display: inline-block;
+display: inline-block;
 
-    margin-left: 5px;
+margin-left: 5px;
 
-    font-size: 15px;
-    line-height: 1;
-    font-weight: 900;
+font-size: 15px;
+line-height: 1;
+font-weight: 900;
 
-    vertical-align: -1px;
+vertical-align: -1px;
 }
 
 
 .variation-prix.hausse {
-    color: #dc2626;
+color: #dc2626;
 }
 
 
 .variation-prix.baisse {
-    color: #16a34a;
+color: #16a34a;
 }
 
 
 .avertissement-comparaison {
-    display: inline-block;
+display: inline-block;
 
-    margin-left: 5px;
+margin-left: 5px;
 
-    font-size: 12px;
-    line-height: 1;
-    font-weight: 900;
+font-size: 12px;
+line-height: 1;
+font-weight: 900;
 
-    color: #d97706;
+color: #d97706;
 
-    vertical-align: 0;
-    cursor: help;
+vertical-align: 0;
+cursor: help;
 }
 
 
 .difference-cantines {
-    display: inline-block;
+display: inline-block;
 
-    margin-left: 5px;
+margin-left: 5px;
 
-    font-size: 14px;
-    line-height: 1;
-    font-weight: 900;
+font-size: 14px;
+line-height: 1;
+font-weight: 900;
 
-    color: #7c3aed;
+color: #7c3aed;
 
-    vertical-align: -1px;
-    cursor: help;
+vertical-align: -1px;
+cursor: help;
+}
+
+
+/*
+Les indicateurs ne sont pas du texte à sélectionner.
+Un appui tactile affiche leur explication.
+*/
+
+.repetition-presence,
+.variation-prix,
+.avertissement-comparaison,
+.difference-cantines,
+.indicateur-info {
+cursor: default;
+
+user-select: none;
+-webkit-user-select: none;
+
+touch-action: manipulation;
+}
+
+
+/* =============================
+BULLE D'INFORMATION
+============================= */
+
+.info-indicateur {
+position: fixed;
+z-index: 2000;
+
+display: none;
+
+max-width:
+min(
+300px,
+calc(100vw - 16px)
+);
+
+padding: 8px 10px;
+
+border-radius: 8px;
+
+background: #1e293b;
+color: white;
+
+font-size: 12px;
+line-height: 1.35;
+font-weight: 600;
+
+text-align: center;
+
+box-shadow:
+0 5px 18px
+rgba(15, 23, 42, 0.25);
+
+pointer-events: none;
+}
+
+
+.info-indicateur.visible {
+display: block;
 }
 
 
 .plat-vide {
-    min-height: 47px;
+min-height: 47px;
 }
 
 
-
 /* =============================
-   MESSAGE GLOBAL
+MESSAGE GLOBAL
 ============================= */
 
 .message-global {
-    padding: 30px 20px;
+padding: 30px 20px;
 
-    text-align: center;
+text-align: center;
 
-    font-size: 13px;
-    font-weight: 600;
+font-size: 13px;
+font-weight: 600;
 
-    color: #64748b;
+color: #64748b;
 }
 
 
-
 /* =============================
-   CHARGEMENT
+CHARGEMENT
 ============================= */
 
 #chargement {
-    padding: 25px;
+padding: 25px;
 
-    text-align: center;
+text-align: center;
 
-    color: #64748b;
+color: #64748b;
 }
 
 
 #chargement.erreur {
-    color: #b91c1c;
-    font-weight: bold;
+color: #b91c1c;
+font-weight: bold;
 }
 
 
-
 /* =============================
-   CALENDRIER
+CALENDRIER
 ============================= */
 
 .calendrier {
-    position: fixed;
-    z-index: 1000;
+position: fixed;
+z-index: 1000;
 
-    display: none;
+display: none;
 
-    width: 310px;
+width: 310px;
 
-    padding: 14px;
+padding: 14px;
 
-    background: white;
+background: white;
 
-    border:
-        1px solid
-        #d1d5db;
+border:
+1px solid
+#d1d5db;
 
-    border-radius: 16px;
+border-radius: 16px;
 
-    box-shadow:
-        0 14px 40px
-        rgba(15, 23, 42, 0.22);
+box-shadow:
+0 14px 40px
+rgba(15, 23, 42, 0.22);
 
-    user-select: none;
+user-select: none;
 }
 
 
 .calendrier.ouvert {
-    display: block;
+display: block;
 }
 
 
 .calendrier-entete {
-    display: grid;
+display: grid;
 
-    grid-template-columns:
-        40px 1fr 40px;
+grid-template-columns:
+40px 1fr 40px;
 
-    align-items: center;
+align-items: center;
 
-    margin-bottom: 12px;
+margin-bottom: 12px;
 }
 
 
 .titre-mois {
-    text-align: center;
+text-align: center;
 
-    font-size: 17px;
-    font-weight: 700;
+font-size: 17px;
+font-weight: 700;
 
-    text-transform: capitalize;
+text-transform: capitalize;
 }
 
 
 .bouton-mois {
-    width: 36px;
-    height: 36px;
+width: 36px;
+height: 36px;
 
-    padding: 0;
+padding: 0;
 
-    border: none;
+border: none;
 
-    background: transparent;
+background: transparent;
 
-    border-radius: 8px;
+border-radius: 8px;
 
-    font-size: 30px;
+font-size: 30px;
 
-    cursor: pointer;
+cursor: pointer;
 
-    user-select: none;
+user-select: none;
 }
 
 
 .bouton-mois:hover:not(:disabled) {
-    background: #eef2f6;
+background: #eef2f6;
 }
 
 
 .bouton-mois:disabled {
-    opacity: 0.25;
-    cursor: default;
+opacity: 0.25;
+cursor: default;
 }
 
 
 .jours-semaine {
-    display: grid;
+display: grid;
 
-    grid-template-columns:
-        repeat(7, 1fr);
+grid-template-columns:
+repeat(7, 1fr);
 
-    margin-bottom: 5px;
+margin-bottom: 5px;
 
-    text-align: center;
+text-align: center;
 
-    font-size: 12px;
-    font-weight: 600;
+font-size: 12px;
+font-weight: 600;
 
-    color: #64748b;
+color: #64748b;
 }
 
 
 .jours-semaine > div {
-    padding: 5px 0;
+padding: 5px 0;
 }
 
 
 .jours-semaine .weekend {
-    color: #b91c1c;
+color: #b91c1c;
 }
 
 
 .jours-calendrier {
-    display: grid;
+display: grid;
 
-    grid-template-columns:
-        repeat(7, 1fr);
+grid-template-columns:
+repeat(7, 1fr);
 
-    gap: 4px;
+gap: 4px;
 }
 
 
 .jour-vide {
-    height: 35px;
+height: 35px;
 }
 
 
 .jour-calendrier {
-    height: 35px;
+height: 35px;
 
-    padding: 0;
+padding: 0;
 
-    border: none;
-    border-radius: 7px;
+border: none;
+border-radius: 7px;
 
-    background: #f1f3f5;
-    color: #111827;
+background: #f1f3f5;
+color: #111827;
 
-    font-family: inherit;
+font-family: inherit;
 
-    font-size: 13px;
-    font-weight: 600;
+font-size: 13px;
+font-weight: 600;
 
-    cursor: pointer;
+cursor: pointer;
 
-    user-select: none;
-    -webkit-user-select: none;
+user-select: none;
+-webkit-user-select: none;
 }
 
 
 .jour-calendrier:hover:not(:disabled) {
-    background: #dbeafe;
+background: #dbeafe;
 }
 
 
 .jour-calendrier.weekend {
-    color: #b91c1c;
+color: #b91c1c;
 }
 
 
 .jour-calendrier.aujourdhui {
-    outline:
-        1px solid
-        #2563eb;
+outline:
+1px solid
+#2563eb;
 
-    outline-offset: -1px;
+outline-offset: -1px;
 }
 
 
 .jour-calendrier.selectionne {
-    background: #2563eb;
+background: #2563eb;
 
-    color: white;
+color: white;
 
-    outline: none;
+outline: none;
 }
 
 
 .jour-calendrier.selectionne.weekend {
-    color: white;
+color: white;
 }
 
 
 .jour-calendrier.futur,
 .jour-calendrier:disabled {
-    opacity: 0.30;
+opacity: 0.30;
 
-    cursor: default;
+cursor: default;
 }
 
 
-
 /* =============================
-   MOBILE
+MOBILE
 ============================= */
 
 @media (max-width: 600px) {
 
-    body {
-        background: white;
-    }
+body {
+background: white;
+}
 
 
-    .container {
-        width: 100%;
-        max-width: 100%;
+.container {
+width: 100%;
+max-width: 100%;
 
-        margin: 0;
+margin: 0;
 
-        border-radius: 0;
+border-radius: 0;
 
-        box-shadow: none;
-    }
+box-shadow: none;
+}
 
 
-    .page-header {
-        padding:
-            10px 5px 8px;
-    }
+.page-header {
+padding:
+10px 5px 8px;
+}
 
 
-    h1 {
-        font-size: 18px;
-    }
+.outils-pratiques {
+padding:
+6px 5px;
+}
 
 
-    .date {
-        font-size: 11px;
-    }
+.lien-food-truck {
+min-height: 27px;
 
+padding:
+5px 7px;
 
-    .navigation-date {
-        gap: 5px;
-    }
+font-size: 10px;
+}
 
 
-    .bouton-date {
-        width: 22px;
-        height: 16px;
+.info-indicateur {
+font-size: 11px;
 
-        font-size: 18px;
-        line-height: 11px;
+padding:
+7px 9px;
+}
 
-        transform: translateY(1px);
-    }
 
+h1 {
+font-size: 18px;
+}
 
-    .variation-prix {
-        margin-left: 4px;
-        font-size: 14px;
-    }
 
+.date {
+font-size: 11px;
+}
 
-    .avertissement-comparaison {
-        margin-left: 4px;
-        font-size: 11px;
-    }
 
+.navigation-date {
+gap: 5px;
+}
 
-    .difference-cantines {
-        margin-left: 4px;
-        font-size: 13px;
-    }
 
+.bouton-date {
+width: 22px;
+height: 16px;
 
+font-size: 18px;
+line-height: 11px;
 
-    /*
-    Une seule version de chaque :
-    comportement historique 50 / 50.
-    */
+transform: translateY(1px);
+}
 
-    .table-inner:not(.multiple) {
-        width: 100%;
-    }
 
+.variation-prix {
+margin-left: 4px;
+font-size: 14px;
+}
 
-    .table-inner:not(.multiple)
-    .restaurants.mode-simple {
 
-        width: 100%;
+.avertissement-comparaison {
+margin-left: 4px;
+font-size: 11px;
+}
 
-        grid-template-columns:
-            minmax(0, 1fr)
-            minmax(0, 1fr);
-    }
 
+.difference-cantines {
+margin-left: 4px;
+font-size: 13px;
+}
 
-    .table-inner:not(.multiple)
-    .ligne-plat {
 
-        width: 100%;
+/*
+Une seule version de chaque :
+comportement historique 50 / 50.
+*/
 
-        grid-template-columns:
-            minmax(0, 1fr)
-            minmax(0, 1fr);
-    }
+.table-inner:not(.multiple) {
+width: 100%;
+}
 
 
+.table-inner:not(.multiple)
+.restaurants.mode-simple {
 
-    /*
-    Plusieurs versions :
-    défilement horizontal.
-    */
+width: 100%;
 
-    .table-inner.multiple {
-        width: max-content;
-        min-width: max-content;
-    }
+grid-template-columns:
+minmax(0, 1fr)
+minmax(0, 1fr);
 
+}
 
-    .restaurant {
-        padding:
-            6px 4px;
-    }
 
+.table-inner:not(.multiple)
+.ligne-plat {
 
-    .numero-restaurant {
-        font-size: 16px;
-    }
+width: 100%;
 
+grid-template-columns:
+minmax(0, 1fr)
+minmax(0, 1fr);
 
-    .groupe-restaurant {
-        font-size: 16px;
-    }
+}
 
 
-    .heure-version {
-        font-size: 11px;
-    }
+/*
+Plusieurs versions :
+défilement horizontal.
+*/
 
+.table-inner.multiple {
+width: max-content;
+min-width: max-content;
+}
 
-    .mise-a-jour {
-        font-size: 9px;
-    }
 
+.restaurant {
+padding:
+6px 4px;
+}
 
-    .moyenne-prix {
-        font-size: 9px;
-    }
 
+.numero-restaurant {
+font-size: 16px;
+}
 
-    .categorie-titre {
-        padding:
-            6px 3px;
 
-        font-size: 11px;
-    }
+.groupe-restaurant {
+font-size: 16px;
+}
 
 
-    .plat {
-        padding:
-            6px 5px;
-    }
+.heure-version {
+font-size: 11px;
+}
 
 
-    .nom {
-        font-size: 12px;
+.mise-a-jour {
+font-size: 9px;
+}
 
-        white-space: normal;
 
-        overflow-wrap: anywhere;
-    }
+.moyenne-prix {
+font-size: 9px;
+}
 
 
-    .prix {
-        font-size: 11px;
-    }
+.categorie-titre {
+padding:
+6px 3px;
 
+font-size: 11px;
+}
 
-    .plat-vide {
-        min-height: 43px;
-    }
 
+.plat {
+padding:
+6px 5px;
+}
 
-    .calendrier {
-        width:
-            min(
-                310px,
-                calc(100vw - 20px)
-            );
-    }
+
+.nom {
+font-size: 12px;
+
+white-space: normal;
+
+overflow-wrap: anywhere;
+}
+
+
+.prix {
+font-size: 11px;
+}
+
+
+.plat-vide {
+min-height: 43px;
+}
+
+
+.calendrier {
+width:
+min(
+310px,
+calc(100vw - 20px)
+);
+}
 
 }
