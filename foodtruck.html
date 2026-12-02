@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Clément Caron">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Truck — Menu, plan et horaires</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef2f6;
+            color: #1f2937;
+        }
+
+        header {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 14px 10px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px;
+        }
+
+        .bouton {
+            display: inline-block;
+            padding: 9px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: white;
+            color: #334155;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .bouton:hover {
+            background: #e2e8f0;
+        }
+
+        .telechargement {
+            background: #1e293b;
+            color: white;
+        }
+
+        .telechargement:hover {
+            background: #334155;
+        }
+
+        .document {
+            max-width: 900px;
+            margin: 0 auto 20px;
+        }
+
+        .document img {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: white;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 18px;
+            }
+
+            .document {
+                margin: 0;
+            }
+
+            .bouton {
+                font-size: 11px;
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🚚 Food Truck</h1>
+    </header>
+
+    <nav class="actions">
+
+        <a class="bouton" href="index.html">
+            ← Retour aux menus
+        </a>
+
+        <a
+            class="bouton telechargement"
+            href="240119_food_truck_plan_tournee_print_menu.pdf"
+            download
+        >
+            ⬇ Télécharger le PDF
+        </a>
+
+    </nav>
+
+    <main class="document">
+
+        <img
+            src="foodtruck_menu.png"
+            alt="Food Truck : menu, tarifs, plan et horaires de la tournée"
+        >
+
+    </main>
+
+</body>
+
+</html>
