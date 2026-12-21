@@ -1928,29 +1928,31 @@ source
 }
 
 
+// Messages temporaires de fermeture pour les fêtes
+const afficherFermeture =
+    AUJOURD_HUI <= "2026-12-31"
+    && dateSelectionnee === AUJOURD_HUI;
+
 if (
-menu.disponible === false
+    menu.disponible === false
+    ||
+    afficherFermeture
 ) {
 
-const statut =
-document.createElement(
-"div"
-);
+    const statut =
+        document.createElement("div");
 
+    statut.className =
+        "statut-menu visible";
 
-statut.className =
-"statut-menu visible";
+    statut.textContent =
+        afficherFermeture && menu.restaurant === "4704"
+            ? "Cantine fermée jusqu'au 31 décembre inclus"
+            : afficherFermeture && menu.restaurant === "4503"
+                ? "Cantine fermée le SOIR du 24 au 31 décembre inclus"
+                : (menu.message || "Menu non disponible");
 
-
-statut.textContent =
-menu.message
-||
-"Menu non disponible";
-
-
-element.appendChild(
-statut
-);
+    element.appendChild(statut);
 
 }
 
